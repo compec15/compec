@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 에이전트 파트너스 | 박용문 컨트롤 타워</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="박용문 사장님의 개인 컨트롤 타워 — 오늘의 브리핑, 일정과 알림, 농장 현황, 시트 바로가기.">
+<meta name="theme-color" content="#0b1210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb547'/%3E%3Cpath d='M32 15v34M22 49h20M32 22l-7 12h14z' fill='none' stroke='%230b1210' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="첫 화면으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 6v20"/><path d="M9 26h14"/><path d="M16 11l-5 8h10z"/>
+          <path d="M7.5 11.5a5 5 0 0 1 0-6"/><path d="M24.5 11.5a5 5 0 0 0 0-6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <small>AI 에이전트 파트너스</small>
+        <strong>박용문 컨트롤 타워</strong>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-item" href="#home" data-nav="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg>
+        <span>홈</span>
+      </a>
+      <a class="nav-item" href="#calendar" data-nav="calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg>
+        <span>캘린더 · 알림</span>
+      </a>
+      <a class="nav-item" href="#farm" data-nav="farm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c0 9-5.5 15-16 16 0-10 5.5-15.5 16-16z"/><path d="M4.5 19.5C8 15 11.5 12.5 15.5 10.5"/></svg>
+        <span>농장 · 하우스</span>
+      </a>
+      <a class="nav-item" href="#links" data-nav="links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <span>시트 · 채널</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="foot-label">마지막 업데이트</span>
+      <time id="updated-side">—</time>
+    </div>
+  </aside>
+
+  <header class="headbar">
+    <a class="brand brand--compact" href="#home" aria-label="첫 화면으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 6v20"/><path d="M9 26h14"/><path d="M16 11l-5 8h10z"/>
+          <path d="M7.5 11.5a5 5 0 0 1 0-6"/><path d="M24.5 11.5a5 5 0 0 0 0-6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <small>AI 에이전트 파트너스</small>
+        <strong>박용문 컨트롤 타워</strong>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <a class="tab" href="#home" data-nav="home">홈</a>
+      <a class="tab" href="#calendar" data-nav="calendar">캘린더</a>
+      <a class="tab" href="#farm" data-nav="farm">농장</a>
+      <a class="tab" href="#links" data-nav="links">시트</a>
+    </nav>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- 홈 -->
+    <section class="view" id="view-home" data-view="home">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow" id="hero-date">—</p>
+          <h1 class="hero-title">박용문 사장님의<br><span>오늘의 컨트롤 타워</span></h1>
+          <p class="hero-sub" id="hero-sub">—</p>
+        </div>
+        <div class="hero-chips" id="hero-chips"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <header class="card-head">
+            <span class="dot dot-mango" aria-hidden="true"></span>
+            <h2>오늘의 핵심 브리핑</h2>
+          </header>
+          <ul class="brief-list" id="brief-list"><li class="skeleton-line"></li><li class="skeleton-line"></li><li class="skeleton-line"></li></ul>
+        </section>
+
+        <section class="card weather-card">
+          <header class="card-head">
+            <span class="dot dot-sky" aria-hidden="true"></span>
+            <h2>해남 북평면 날씨</h2>
+            <span class="card-head-note" id="weather-observed"></span>
+          </header>
+          <div id="weather-now" class="weather-now"></div>
+          <div id="weather-days" class="weather-days"></div>
+          <div id="weather-air" class="weather-air"></div>
+          <p class="attrib" id="weather-attrib"></p>
+        </section>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <header class="card-head">
+            <span class="dot dot-mint" aria-hidden="true"></span>
+            <h2>다가오는 일정 TOP 3</h2>
+            <a class="card-link" href="#calendar">전체 보기</a>
+          </header>
+          <ul class="mini-list" id="home-schedule"></ul>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <span class="dot dot-earth" aria-hidden="true"></span>
+            <h2>겨울 감자 진행률</h2>
+            <span class="card-head-note">600평 하우스</span>
+          </header>
+          <div id="potato"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <header class="card-head">
+          <span class="dot dot-mango" aria-hidden="true"></span>
+          <h2>빠른 바로가기</h2>
+          <a class="card-link" href="#links">전체 카드</a>
+        </header>
+        <div class="quick" id="quick-links"></div>
+      </section>
+    </section>
+
+    <!-- 캘린더 -->
+    <section class="view" id="view-calendar" data-view="calendar" hidden>
+      <div class="view-head">
+        <p class="eyebrow">일정과 알림</p>
+        <h1>캘린더 · 알림</h1>
+        <p class="view-sub">구글 캘린더에서 불러온 향후 14일 일정과, 등록해 둔 알림입니다.</p>
+      </div>
+      <div class="grid grid-cal">
+        <section class="card">
+          <header class="card-head">
+            <span class="dot dot-mint" aria-hidden="true"></span>
+            <h2>향후 14일 일정</h2>
+            <span class="card-head-note" id="cal-count"></span>
+          </header>
+          <div id="cal-timeline" class="timeline"></div>
+          <div id="cal-moon" class="moon-note"></div>
+        </section>
+        <section class="card">
+          <header class="card-head">
+            <span class="dot dot-mango" aria-hidden="true"></span>
+            <h2>예정 알림</h2>
+          </header>
+          <ul class="rem-list" id="reminder-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- 농장 -->
+    <section class="view" id="view-farm" data-view="farm" hidden>
+      <div class="view-head">
+        <p class="eyebrow">바른해농장</p>
+        <h1>농장 · 하우스</h1>
+        <p class="view-sub">800평 애플망고 하우스와 600평 비가림 하우스의 현재 상태입니다.</p>
+      </div>
+      <section class="card mango-card" id="mango"></section>
+      <section class="card">
+        <header class="card-head">
+          <span class="dot dot-mint" aria-hidden="true"></span>
+          <h2>600평 비가림 하우스 작물 현황</h2>
+          <span class="card-head-note">등록 12종</span>
+        </header>
+        <div id="house-summary" class="house-summary"></div>
+        <div id="crop-list" class="crop-list"></div>
+      </section>
+      <section class="card">
+        <header class="card-head">
+          <span class="dot dot-earth" aria-hidden="true"></span>
+          <h2>최근 작업일지</h2>
+          <span class="card-head-note">최신 5건</span>
+        </header>
+        <div id="log-timeline" class="timeline"></div>
+      </section>
+    </section>
+
+    <!-- 시트·채널 -->
+    <section class="view" id="view-links" data-view="links" hidden>
+      <div class="view-head">
+        <p class="eyebrow">바로가기</p>
+        <h1>시트 · 채널</h1>
+        <p class="view-sub">구글 시트는 로그인한 본인 계정에서만 열립니다.</p>
+      </div>
+      <div id="link-groups"></div>
+      <p class="foot-note">이 페이지는 검색엔진에 노출되지 않도록 설정되어 있습니다. 계좌번호·카드정보·개인 가계부의 상세 금액은 이 화면에 담지 않습니다.</p>
+    </section>
+
+  </main>
+</div>
+
+<div class="loader" id="loader" role="status">불러오는 중…</div>
+
+<noscript><p class="noscript">이 화면을 보려면 자바스크립트가 필요합니다.</p></noscript>
+
+<script src="js/app.js"></script>
+</body>
+</html>

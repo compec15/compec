@@ -1,0 +1,271 @@
+{
+  "site": {
+    "title": "AI 에이전트 파트너스 | 박용문 컨트롤 타워",
+    "owner": "박용문",
+    "farm": "바른해농장 · 서홍애플망고",
+    "place": "전남 해남군 북평면"
+  },
+  "updatedAt": "2026-12-11T20:55:00+09:00",
+  "updatedBy": "자비스 자동 갱신",
+  "weather": {
+    "place": "전남 해남군 북평면",
+    "now": {
+      "observed": "2026-12-11T20:51+09:00",
+      "code": "mostly-cloudy",
+      "condition": "구름 많음",
+      "tempC": 7,
+      "feelsC": 4,
+      "humidity": 77,
+      "windKmh": 10,
+      "windDir": "북풍"
+    },
+    "today": {
+      "date": "2026-12-11",
+      "code": "mostly-cloudy",
+      "condition": "구름 많음",
+      "highC": 10,
+      "lowC": 6,
+      "precipChance": 0,
+      "sunrise": "07:30",
+      "sunset": "17:23"
+    },
+    "days": [
+      { "date": "2026-12-11", "code": "mostly-cloudy", "condition": "구름 많음", "highC": 10, "lowC": 6, "precipChance": 0 },
+      { "date": "2026-12-12", "code": "partly-cloudy", "condition": "구름 조금", "highC": 9, "lowC": 4, "precipChance": 0 },
+      { "date": "2026-12-13", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 4, "precipChance": 84 },
+      { "date": "2026-12-14", "code": "drizzle", "condition": "이슬비", "highC": 11, "lowC": 6, "precipChance": 87 },
+      { "date": "2026-12-15", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 6, "precipChance": 64 },
+      { "date": "2026-12-16", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 7, "precipChance": 88 },
+      { "date": "2026-12-17", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 6, "precipChance": 67 }
+    ],
+    "air": {
+      "station": "해남읍",
+      "observed": "2026-12-11T20:00+09:00",
+      "pm10": { "value": 31, "grade": "보통" },
+      "pm25": { "value": 21, "grade": "보통" }
+    },
+    "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
+    "airAttribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
+  },
+  "schedule": [
+    {
+      "id": "2v8j5b7bvgntduf6b3fsan7pes",
+      "date": "2026-12-16",
+      "time": "13:00",
+      "endTime": "15:00",
+      "allDay": false,
+      "title": "전남신용보증재단 디저트 멘토링 (2회차 · 실습)",
+      "location": "광주 솜씨락",
+      "kind": "mentoring",
+      "note": "1회차(11-30)에 이어 직접 가공품을 만들어 보는 실습"
+    },
+    {
+      "id": "moonphase+1797486180000",
+      "date": "2026-12-17",
+      "time": "14:43",
+      "endTime": "",
+      "allDay": false,
+      "title": "상현달",
+      "location": "",
+      "kind": "moon",
+      "note": "달의 위상 (참고)"
+    },
+    {
+      "id": "20261224_ffjorlipd0ccinupc1n986oapc",
+      "date": "2026-12-24",
+      "time": "",
+      "endTime": "",
+      "allDay": true,
+      "title": "크리스마스 이브",
+      "location": "",
+      "kind": "holiday",
+      "note": ""
+    },
+    {
+      "id": "moonphase+1798075680000",
+      "date": "2026-12-24",
+      "time": "10:28",
+      "endTime": "",
+      "allDay": false,
+      "title": "보름달",
+      "location": "",
+      "kind": "moon",
+      "note": "달의 위상 (참고)"
+    }
+  ],
+  "reminders": [
+    {
+      "date": "2026-12-18",
+      "time": "18:00",
+      "title": "소상공인시장진흥공단 성과조사 마감",
+      "type": "deadline",
+      "note": "데스크탑 크롬 + 홈택스용 공동인증서 필요 (모바일 불가)"
+    },
+    {
+      "date": "2027-02-22",
+      "time": "09:00",
+      "title": "아스파라거스 재배 준비",
+      "type": "reminder",
+      "note": "알림 등록 완료"
+    },
+    {
+      "date": "2027-03-02",
+      "time": "09:00",
+      "title": "금목서 식재 (농막 마당)",
+      "type": "reminder",
+      "note": "어린 묘목은 봄 식재 · 구글 캘린더 일정 등록됨"
+    },
+    {
+      "date": "2027-03-05",
+      "time": "09:00",
+      "title": "송지 임야 임업직불금 신청",
+      "type": "reminder",
+      "note": "해마다 3월에 확인"
+    },
+    {
+      "date": "2027-05-03",
+      "time": "09:00",
+      "title": "아이디어스 입점 준비",
+      "type": "reminder",
+      "note": "초대 링크를 요청할 시점"
+    }
+  ],
+  "farm": {
+    "mango": {
+      "brand": "서홍애플망고",
+      "area": "800평",
+      "structure": "4연동 하우스 · 애플망고 400주 (2023년 사업계획서 기준)",
+      "varieties": "애플 · 옐로 · 그린 · 와인 · R2E2 · 미니",
+      "planted": "2023년 정식 (2026년 4년차)",
+      "harvest": "6~7월 수확 · 8월까지 출하 (2026년은 9월 초까지)",
+      "winter": "겨울 15℃ 유지 — 난방·전기비가 가장 큰 고정비",
+      "note": "연수별 매출·비용은 과수경영기록장에서 확인"
+    },
+    "house": {
+      "area": "600평 (약 19.8a)",
+      "structure": "무가온 비가림 하우스",
+      "soil": "사질토 — 자갈이 많지만 물 빠짐이 좋음",
+      "summary": { "registered": 12, "growing": 10, "harvested": 1, "preparing": 1 },
+      "crops": [
+        { "name": "토마토", "variety": "", "scale": "400주", "status": "수확 완료", "planted": "", "note": "군 로컬푸드에만 판매" },
+        { "name": "고추", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "12-03 홍고추·풋고추 다수 착과, 일부 잎 황화" },
+        { "name": "대파", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "잎 생육 양호, 이랑 사이 잡초·이끼 많음" },
+        { "name": "시금치", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "잎 고르게 생육 양호" },
+        { "name": "당근", "variety": "", "scale": "30주", "status": "재배 중", "planted": "2026-11-14", "note": "본잎 고르게 생육 양호" },
+        { "name": "봄동", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "모종 식재분, 잎 넓고 생육 양호" },
+        { "name": "무", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "잎 무성, 뿌리 윗부분 보임 · 11-26 솎아내기 완료" },
+        { "name": "겨울 감자", "variety": "시설감자", "scale": "54.5평 (180㎡)", "status": "준비 중", "planted": "", "note": "5m×9m 4칸 · 외줄 4이랑씩 16줄 계획, 이랑 12/16줄 완료" },
+        { "name": "귤나무", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "하우스 안 식재 · 12-03 열매 주황색으로 익음" },
+        { "name": "레드향", "variety": "", "scale": "2주", "status": "재배 중", "planted": "", "note": "귤나무 옆 식재" },
+        { "name": "흰색 민들레", "variety": "토종 흰민들레", "scale": "1칸", "status": "재배 중", "planted": "2026-11-19~21 (추정)", "note": "씨앗 저온처리 후 파종 · 발아 대기" },
+        { "name": "치커리", "variety": "", "scale": "21포기", "status": "재배 중", "planted": "2026-12-09", "note": "종묘상 서비스 모종 정식" }
+      ]
+    },
+    "potato": {
+      "cellsTotal": 4,
+      "cellsDone": 3,
+      "cellRows": 4,
+      "rowsTotal": 16,
+      "rowsDone": 12,
+      "note": "4번째 칸은 이랑 틀을 잡고 돌을 골라 둔 상태 — 4줄이 남았습니다.",
+      "window": "12월 중순~1월 중순 파종 · 4월 중순~5월 중순 수확",
+      "seed": "씨감자 약 27~32kg (북평농협 연락 대기)"
+    },
+    "logs": [
+      {
+        "date": "2026-12-11",
+        "weather": "구름 조금 8~9℃ · 북서풍 초속 5m",
+        "crop": "하우스 공통",
+        "kind": "시설·환경관리",
+        "content": "지붕 위 비닐 개폐 파이프와 천장 비닐 마찰·마모 부위 2곳 보수 테이프 부착",
+        "labor": "09:30~10:00 (약 30분)"
+      },
+      {
+        "date": "2026-12-09",
+        "weather": "이슬비 10℃ · 북동풍 초속 3~4m",
+        "crop": "치커리 21포기",
+        "kind": "정식·파종",
+        "content": "종묘상 서비스 모종 치커리 21포기 정식 (비트 씨앗 구매 시 증정분)",
+        "labor": "오후 (~17:30)"
+      },
+      {
+        "date": "2026-12-09",
+        "weather": "이슬비 10~11℃ · 북풍 초속 2m",
+        "crop": "겨울 감자",
+        "kind": "토양·이랑조성",
+        "content": "마지막 4번째 칸 이랑 틀 잡기, 돌 골라 기둥 밑 정리 및 마른 흙에 관수 (미완료)",
+        "labor": "약 2시간 (오전 ~10:35)"
+      },
+      {
+        "date": "2026-12-08",
+        "weather": "흐림 11~14℃ · 북서풍 초속 6~7m",
+        "crop": "겨울 감자",
+        "kind": "토양·이랑조성",
+        "content": "세 번째 칸 4이랑 조성 마무리 — 4칸(16줄) 중 3칸(12줄) 완료, 기둥 주변 돌 정리",
+        "labor": "15:10~17:07 (약 2시간)"
+      },
+      {
+        "date": "2026-12-08",
+        "weather": "흐림 11~14℃ · 북서풍 초속 4~5m",
+        "crop": "흰색 민들레",
+        "kind": "정식·파종",
+        "content": "흰색 민들레 파종 소급 기록 및 발아 현황 확인 (1칸)",
+        "labor": "1명"
+      }
+    ]
+  },
+  "links": [
+    {
+      "group": "구글 시트",
+      "items": [
+        {
+          "label": "2026년 과수경영기록장",
+          "desc": "매출·경영비·생산판매일지·방문 컨설팅 기록",
+          "url": "https://docs.google.com/spreadsheets/d/1sPK4No6Kqr2eI21YALNt-7ilmfZkpDeiI8nTk14vKl8/edit",
+          "icon": "sheet",
+          "tone": "mango"
+        },
+        {
+          "label": "비가림 하우스 영농관리장 (600평)",
+          "desc": "작물현황·작업일지·자재경영비·수확판매·손익요약",
+          "url": "https://docs.google.com/spreadsheets/d/1YSSFtP4PBRy2hamL87IqneK-lguGMnZDnMxuu11UaoE/edit",
+          "icon": "sheet",
+          "tone": "mint"
+        },
+        {
+          "label": "2026년 개인 생활비·고정지출 가계부",
+          "desc": "생활비·공과금·보험료 기록 (본인 계정 로그인 시 열림)",
+          "url": "https://docs.google.com/spreadsheets/d/1stTZLs7_W27NG0V99a6Pbgr2wincCuzqoi3N_95I4vE/edit",
+          "icon": "sheet",
+          "tone": "sky"
+        }
+      ]
+    },
+    {
+      "group": "온라인 채널",
+      "items": [
+        {
+          "label": "네이버 블로그",
+          "desc": "해남 서홍애플망고농장 · 농장 이야기와 망고 요리",
+          "url": "https://blog.naver.com/compec",
+          "icon": "blog",
+          "tone": "mint"
+        },
+        {
+          "label": "카페24 자사몰",
+          "desc": "공식 홈페이지 겸 쇼핑몰 · 애플망고 3kg",
+          "url": "https://compec.cafe24.com",
+          "icon": "shop",
+          "tone": "mango"
+        },
+        {
+          "label": "네이버 스마트스토어",
+          "desc": "해남달마망고 · 1.5kg / 2kg / 3kg (현재 품절)",
+          "url": "https://smartstore.naver.com/compec",
+          "icon": "shop",
+          "tone": "sky"
+        }
+      ]
+    }
+  ]
+}
