@@ -337,34 +337,40 @@
   }
 
   function renderHomeSchedule() {
-    var evs = (DATA.schedule || []).filter(function (e) { return e.kind !== 'moon'; }).slice();
-    evs.sort(function (a, b) { return (daysUntil(a.date) - daysUntil(b.date)); });
+    var items = [];
+    (DATA.schedule || []).filter(function (e) { return e.kind !== 'moon'; }).forEach(function (e) {
+      items.push({
+        date: e.date,
+        time: e.time || '',
+        title: e.title,
+        meta: (e.allDay ? '종일' : (e.time || '')) + (e.location ? ' · ' + e.location : '')
+      });
+    });
+    (DATA.reminders || []).forEach(function (r) {
+      items.push({
+        date: r.date,
+        time: r.time || '',
+        title: r.title,
+        meta: '알림 · ' + (r.time || '')
+      });
+    });
 
-    var rows = evs.slice(0, 3).map(function (e) {
+    items.sort(function (a, b) {
+      var diff = (daysUntil(a.date) || 0) - (daysUntil(b.date) || 0);
+      return diff !== 0 ? diff : String(a.time).localeCompare(String(b.time));
+    });
+
+    var rows = items.slice(0, 3).map(function (e) {
       var n = daysUntil(e.date);
       var d = parseDate(e.date);
+      if (!d) return '';
       return '<li class="mini-item">' +
         '<span class="mini-date"><span class="m">' + (d.getMonth() + 1) + '월</span><span class="d">' + d.getDate() + '</span></span>' +
         '<span class="mini-body"><span class="mini-title">' + esc(e.title) + '</span>' +
-        '<span class="mini-meta">' + (e.allDay ? '종일' : (e.time || '')) +
-        (e.location ? ' · ' + esc(e.location) : '') + '</span></span>' +
+        '<span class="mini-meta">' + esc(e.meta) + '</span></span>' +
         '<span class="' + ddayClass(n) + '">' + ddayText(n) + '</span>' +
         '</li>';
     });
-
-    // 일정이 3개보다 적으면 임박한 알림으로 채움
-    if (rows.length < 3) {
-      (DATA.reminders || []).slice().sort(function (a, b) { return daysUntil(a.date) - daysUntil(b.date); })
-        .slice(0, 3 - rows.length).forEach(function (r) {
-          var n = daysUntil(r.date);
-          var d = parseDate(r.date);
-          rows.push('<li class="mini-item">' +
-            '<span class="mini-date"><span class="m">' + (d.getMonth() + 1) + '월</span><span class="d">' + d.getDate() + '</span></span>' +
-            '<span class="mini-body"><span class="mini-title">' + esc(r.title) + '</span>' +
-            '<span class="mini-meta">알림 · ' + (r.time || '') + '</span></span>' +
-            '<span class="' + ddayClass(n) + '">' + ddayText(n) + '</span></li>');
-        });
-    }
 
     $('#home-schedule').innerHTML = rows.length ? rows.join('') : '<li class="empty">예정된 일정이 없습니다.</li>';
   }
@@ -480,7 +486,7 @@
       '<div class="mango-head">' +
       '<span class="mango-emoji">🥭</span>' +
       '<div><div class="mango-name">' + esc(m.brand || '서홍애플망고') + ' · ' + esc(m.area || '') + '</div>' +
-      '<div class="mango-sub">' + esc(f.house ? f.house.structure || '' : '') + '</div></div>' +
+      '<div class="mango-sub">' + esc((DATA.site && DATA.site.place ? DATA.site.place + ' · ' : '') + '애플망고 하우스') + '</div></div>' +
       '</div>' +
       '<div class="mango-grid">' +
       cell('규모', m.structure) +
