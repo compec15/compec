@@ -1,0 +1,116 @@
+# AI 에이전트 파트너스 | 박용문 컨트롤 타워
+
+박용문 사장님(바른해농장 · 서홍애플망고)의 개인 웹 대시보드입니다.
+정적 페이지라 서버 없이 GitHub Pages에서 바로 열리고, 내용은 같은 폴더의 `data.json` 하나로 관리합니다.
+
+- 주소: <https://compec15.github.io/control-tower/>
+- 저장소: <https://github.com/compec15/control-tower>
+
+## 화면 구성
+
+| 뷰 | 내용 |
+| --- | --- |
+| 홈 | 오늘의 핵심 브리핑, 해남 북평면 날씨(7일·미세먼지), 다가오는 일정 TOP 3, 겨울 감자 진행률, 빠른 바로가기 |
+| 캘린더 · 알림 | 구글 캘린더에서 가져온 향후 14일 일정 + 등록해 둔 알림(디데이) |
+| 농장 · 하우스 | 800평 애플망고 개요, 600평 비가림 하우스 작물 12종, 최근 작업일지 5건 |
+| 시트 · 채널 | 구글 시트 3종, 네이버 블로그, 카페24 자사몰, 스마트스토어 바로가기 |
+
+- **PC(768px 이상)**: 왼쪽 고정 사이드바 + 넓은 본문
+- **스마트폰(768px 미만)**: 상단 로고·제목 + 한 줄 탭 메뉴
+- 로고나 제목을 누르면 언제든 홈으로 돌아옵니다. PIN 잠금은 없습니다(사용자 지시).
+
+## 파일
+
+```
+control-tower/
+├── index.html          화면 뼈대 (뷰 4개)
+├── css/style.css       스타일·반응형
+├── js/app.js           data.json을 읽어 렌더링
+├── data.json           ← 매일 바뀌는 데이터는 모두 여기
+└── tools/
+    ├── update-data.py  데이터 자동 갱신 (날씨·캘린더·600평 시트)
+    └── deploy.sh       저장소 push + GitHub Pages 활성화
+```
+
+## data.json 구조
+
+```jsonc
+{
+  "site":      { "title", "owner", "farm", "place" },
+  "updatedAt": "2026-12-11T20:55:00+09:00",   // 화면의 '마지막 업데이트'
+  "weather": {
+    "place": "전남 해남군 북평면",
+    "now":   { "observed", "code", "condition", "tempC", "feelsC", "humidity", "windKmh", "windDir" },
+    "today": { "date", "code", "condition", "highC", "lowC", "precipChance", "sunrise", "sunset" },
+    "days":  [ { "date", "code", "condition", "highC", "lowC", "precipChance" } ],   // 최대 7일
+    "air":   { "station", "observed", "pm10": {value, grade}, "pm25": {value, grade} },
+    "attribution": "...", "airAttribution": "..."      // 출처 표기 (지우지 마세요)
+  },
+  "schedule": [
+    { "id", "date": "2026-12-16", "time": "13:00", "endTime": "15:00",
+      "allDay": false, "title", "location", "kind", "note" }
+  ],
+  "reminders": [
+    { "date": "2026-12-18", "time": "18:00", "title", "type": "deadline|reminder", "note" }
+  ],
+  "farm": {
+    "mango": { "brand", "area", "structure", "varieties", "planted", "harvest", "winter", "note" },
+    "house": {
+      "area", "structure", "soil",
+      "summary": { "registered", "growing", "harvested", "preparing" },
+      "crops": [ { "name", "variety", "scale", "status", "planted", "note" } ]
+    },
+    "potato": { "cellsTotal", "cellsDone", "cellRows", "rowsTotal", "rowsDone", "note", "window", "seed" },
+    "logs": [ { "date", "weather", "crop", "kind", "content", "labor" } ]   // 최신순 5건
+  },
+  "links": [ { "group", "items": [ { "label", "desc", "url", "icon", "tone" } ] } ]
+}
+```
+
+- `weather.code` 값: `clear` `mostly-clear` `partly-cloudy` `mostly-cloudy` `cloudy` `drizzle` `rain` `snow` `fog`
+- `schedule.kind` 값: `mentoring` `event` `holiday` `moon` (`moon`은 달의 위상 → 캘린더 하단 참고 줄로만 표시)
+- `icon` 값: `sheet` `doc` `shop` `blog`
+- `tone` 값: `mango` `mint` `sky`
+- `status` 값: `재배 중` `수확 완료` `준비 중` `휴경`
+
+### 손으로 고칠 때
+
+- 알림 추가: `reminders` 배열에 `{date, time, title, type, note}` 한 줄 추가
+- 링크 추가: `links[].items`에 카드 한 줄 추가
+- 일정 메모: `schedule[]`의 해당 `id` 항목 `note` 수정 (자동 갱신 때 `id` 기준으로 유지됩니다)
+
+## 매일 자동 갱신
+
+```bash
+python3 tools/update-data.py --dry-run   # 미리보기
+python3 tools/update-data.py             # data.json 갱신
+git add data.json && git commit -m "chore: data.json 갱신" && git push
+```
+
+- `update-data.py`는 `weather`(해남 북평면 좌표), `gog --readonly calendar events --days 14`,
+  가장 최근 `downloads/600pyeong-*.xlsx`를 읽어 `data.json`만 다시 씁니다.
+- 값을 못 가져온 항목은 이전 값을 그대로 둡니다. 쓰기 전에 `data.json.bak`을 남기고,
+  결과가 올바른 JSON이 아니면 저장하지 않습니다.
+- 시트 경로를 직접 지정하려면 `--xlsx ../../downloads/600pyeong-YYYYMMDD-after.xlsx`.
+
+## 배포
+
+```bash
+bash tools/deploy.sh
+```
+
+스크립트가 `main` push → GitHub Pages 활성화(`source: main / root`) → `https://compec15.github.io/control-tower/` 200 확인까지 합니다.
+Pages 반영은 보통 30~60초 걸립니다.
+
+## 개인정보
+
+- 모든 페이지에 `<meta name="robots" content="noindex, nofollow">` — 검색엔진에 노출하지 않습니다.
+- 공개 페이지·공개 저장소이므로 **계좌번호·카드정보·인증서·개인 가계부 상세 금액은 넣지 않습니다.**
+  시트 링크는 로그인한 본인 계정에서만 열립니다.
+- 농장 매출·경영비 같은 사업 금액도 이 화면에는 넣지 않고 시트에서 확인하도록 두었습니다.
+- PIN 잠금은 걸지 않았습니다(사용자 지시). 나중에 필요하면 정적 페이지 한정으로 간단한 잠금을 추가할 수 있습니다.
+
+## 날씨 출처
+
+표시되는 날씨는 Apple Weather(WeatherKit)이고, 대기질은 AirKorea(한국환경공단)입니다.
+화면 하단 출처 표기는 서비스 조건이므로 지우지 마세요.

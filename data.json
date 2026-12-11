@@ -5,12 +5,12 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-11T20:55:00+09:00",
+  "updatedAt": "2026-12-11T20:58:15+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-11T20:51+09:00",
+      "observed": "2026-12-11T20:57",
       "code": "mostly-cloudy",
       "condition": "구름 많음",
       "tempC": 7,
@@ -30,19 +30,74 @@
       "sunset": "17:23"
     },
     "days": [
-      { "date": "2026-12-11", "code": "mostly-cloudy", "condition": "구름 많음", "highC": 10, "lowC": 6, "precipChance": 0 },
-      { "date": "2026-12-12", "code": "partly-cloudy", "condition": "구름 조금", "highC": 9, "lowC": 4, "precipChance": 0 },
-      { "date": "2026-12-13", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 4, "precipChance": 84 },
-      { "date": "2026-12-14", "code": "drizzle", "condition": "이슬비", "highC": 11, "lowC": 6, "precipChance": 87 },
-      { "date": "2026-12-15", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 6, "precipChance": 64 },
-      { "date": "2026-12-16", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 7, "precipChance": 88 },
-      { "date": "2026-12-17", "code": "drizzle", "condition": "이슬비", "highC": 10, "lowC": 6, "precipChance": 67 }
+      {
+        "date": "2026-12-11",
+        "code": "mostly-cloudy",
+        "condition": "구름 많음",
+        "highC": 10,
+        "lowC": 6,
+        "precipChance": 0
+      },
+      {
+        "date": "2026-12-12",
+        "code": "partly-cloudy",
+        "condition": "구름 조금",
+        "highC": 9,
+        "lowC": 4,
+        "precipChance": 0
+      },
+      {
+        "date": "2026-12-13",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 10,
+        "lowC": 4,
+        "precipChance": 84
+      },
+      {
+        "date": "2026-12-14",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 11,
+        "lowC": 6,
+        "precipChance": 87
+      },
+      {
+        "date": "2026-12-15",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 10,
+        "lowC": 6,
+        "precipChance": 64
+      },
+      {
+        "date": "2026-12-16",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 10,
+        "lowC": 7,
+        "precipChance": 88
+      },
+      {
+        "date": "2026-12-17",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 10,
+        "lowC": 6,
+        "precipChance": 67
+      }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-11T20:00+09:00",
-      "pm10": { "value": 31, "grade": "보통" },
-      "pm25": { "value": 21, "grade": "보통" }
+      "observed": "2026-12-11T20:00:00+09:00",
+      "pm10": {
+        "value": 31.0,
+        "grade": "보통"
+      },
+      "pm25": {
+        "value": 21.0,
+        "grade": "보통"
+      }
     },
     "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
     "airAttribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
@@ -54,7 +109,7 @@
       "time": "13:00",
       "endTime": "15:00",
       "allDay": false,
-      "title": "전남신용보증재단 디저트 멘토링 (2회차 · 실습)",
+      "title": "🧁 전남신용보증재단 디저트 멘토링 (2회차 · 실습)",
       "location": "광주 솜씨락",
       "kind": "mentoring",
       "note": "1회차(11-30)에 이어 직접 가공품을 만들어 보는 실습"
@@ -62,10 +117,10 @@
     {
       "id": "moonphase+1797486180000",
       "date": "2026-12-17",
-      "time": "14:43",
+      "time": "",
       "endTime": "",
-      "allDay": false,
-      "title": "상현달",
+      "allDay": true,
+      "title": "상현달 14:43",
       "location": "",
       "kind": "moon",
       "note": "달의 위상 (참고)"
@@ -84,10 +139,10 @@
     {
       "id": "moonphase+1798075680000",
       "date": "2026-12-24",
-      "time": "10:28",
+      "time": "",
       "endTime": "",
-      "allDay": false,
-      "title": "보름달",
+      "allDay": true,
+      "title": "보름달 10:28",
       "location": "",
       "kind": "moon",
       "note": "달의 위상 (참고)"
@@ -145,20 +200,109 @@
       "area": "600평 (약 19.8a)",
       "structure": "무가온 비가림 하우스",
       "soil": "사질토 — 자갈이 많지만 물 빠짐이 좋음",
-      "summary": { "registered": 12, "growing": 10, "harvested": 1, "preparing": 1 },
+      "summary": {
+        "registered": 12,
+        "growing": 10,
+        "harvested": 1,
+        "preparing": 1
+      },
       "crops": [
-        { "name": "토마토", "variety": "", "scale": "400주", "status": "수확 완료", "planted": "", "note": "군 로컬푸드에만 판매" },
-        { "name": "고추", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "12-03 홍고추·풋고추 다수 착과, 일부 잎 황화" },
-        { "name": "대파", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "잎 생육 양호, 이랑 사이 잡초·이끼 많음" },
-        { "name": "시금치", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "잎 고르게 생육 양호" },
-        { "name": "당근", "variety": "", "scale": "30주", "status": "재배 중", "planted": "2026-11-14", "note": "본잎 고르게 생육 양호" },
-        { "name": "봄동", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "모종 식재분, 잎 넓고 생육 양호" },
-        { "name": "무", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "잎 무성, 뿌리 윗부분 보임 · 11-26 솎아내기 완료" },
-        { "name": "겨울 감자", "variety": "시설감자", "scale": "54.5평 (180㎡)", "status": "준비 중", "planted": "", "note": "5m×9m 4칸 · 외줄 4이랑씩 16줄 계획, 이랑 12/16줄 완료" },
-        { "name": "귤나무", "variety": "", "scale": "", "status": "재배 중", "planted": "", "note": "하우스 안 식재 · 12-03 열매 주황색으로 익음" },
-        { "name": "레드향", "variety": "", "scale": "2주", "status": "재배 중", "planted": "", "note": "귤나무 옆 식재" },
-        { "name": "흰색 민들레", "variety": "토종 흰민들레", "scale": "1칸", "status": "재배 중", "planted": "2026-11-19~21 (추정)", "note": "씨앗 저온처리 후 파종 · 발아 대기" },
-        { "name": "치커리", "variety": "", "scale": "21포기", "status": "재배 중", "planted": "2026-12-09", "note": "종묘상 서비스 모종 정식" }
+        {
+          "name": "토마토",
+          "variety": "",
+          "scale": "400주",
+          "status": "수확 완료",
+          "planted": "",
+          "note": ""
+        },
+        {
+          "name": "고추",
+          "variety": "",
+          "scale": "",
+          "status": "재배 중",
+          "planted": "",
+          "note": "2026-12-03 홍고추·풋고추 다수 착과, 일부 잎 황화, 바닥에 떨어진 고추 많음"
+        },
+        {
+          "name": "대파",
+          "variety": "",
+          "scale": "",
+          "status": "재배 중",
+          "planted": "",
+          "note": "2026-12-03 잎 생육 양호, 이랑 사이 잡초·이끼 많음"
+        },
+        {
+          "name": "시금치",
+          "variety": "",
+          "scale": "",
+          "status": "재배 중",
+          "planted": "",
+          "note": "2026-12-03 잎 고르게 생육 양호"
+        },
+        {
+          "name": "당근",
+          "variety": "",
+          "scale": "30주",
+          "status": "재배 중",
+          "planted": "2026-11-14",
+          "note": "2026-12-03 본잎 고르게 생육 양호(포기 사이 넓음)"
+        },
+        {
+          "name": "봄동",
+          "variety": "",
+          "scale": "",
+          "status": "재배 중",
+          "planted": "",
+          "note": "2026-12-03 모종 식재분 잎 넓고 생육 양호"
+        },
+        {
+          "name": "무",
+          "variety": "",
+          "scale": "",
+          "status": "재배 중",
+          "planted": "",
+          "note": "2026-12-03 잎 무성, 뿌리 윗부분 보임"
+        },
+        {
+          "name": "겨울 감자",
+          "variety": "시설감자",
+          "scale": "54.5평(180㎡)",
+          "status": "준비 중",
+          "planted": "",
+          "note": "5m×9m 1칸(13.6평) × 4칸 = 180㎡. 외줄 4이랑×4칸=16줄 계획, 씨감자 약 27~32kg 소요 예상. 12월 중순~1월 중순 파종 예정 (2026-11-30 이랑 조성 완료)"
+        },
+        {
+          "name": "귤나무",
+          "variety": "",
+          "scale": "",
+          "status": "재배 중",
+          "planted": "",
+          "note": "600평 비가림 하우스 내 식재 · 2026-12-03 열매 주황색으로 익음"
+        },
+        {
+          "name": "레드향",
+          "variety": "",
+          "scale": "2주",
+          "status": "재배 중",
+          "planted": "",
+          "note": "600평 비가림 하우스 내 귤나무 옆 식재 (2026-12-03 사용자 확인)"
+        },
+        {
+          "name": "흰색 민들레",
+          "variety": "토종 흰민들레",
+          "scale": "1칸",
+          "status": "재배 중",
+          "planted": "",
+          "note": "파종일 추정: 2026-11-19~21 무렵(당근 11-14 식재 후 5~7일 뒤). 씨앗 1일 물 침지 → 냉동실 4시간 저온처리 후 흙과 섞어 파종. 2026-12-08 현재 기존 노란 민들레 먼저 출현 중, 흰민들레 발아 대기"
+        },
+        {
+          "name": "치커리",
+          "variety": "",
+          "scale": "21포기",
+          "status": "재배 중",
+          "planted": "2026-12-09",
+          "note": "2026-12-08 종묘상 비트 씨앗 구매 시 서비스 모종 21포기 증정, 2026-12-09 정식"
+        }
       ]
     },
     "potato": {
@@ -167,46 +311,46 @@
       "cellRows": 4,
       "rowsTotal": 16,
       "rowsDone": 12,
-      "note": "4번째 칸은 이랑 틀을 잡고 돌을 골라 둔 상태 — 4줄이 남았습니다.",
+      "note": "4칸(16줄) 중 3칸(12줄) 완료 — 4줄이 남았습니다.",
       "window": "12월 중순~1월 중순 파종 · 4월 중순~5월 중순 수확",
       "seed": "씨감자 약 27~32kg (북평농협 연락 대기)"
     },
     "logs": [
       {
         "date": "2026-12-11",
-        "weather": "구름 조금 8~9℃ · 북서풍 초속 5m",
+        "weather": "구름 조금 (8~9℃, 북서풍 초속 5m)",
         "crop": "하우스 공통",
         "kind": "시설·환경관리",
-        "content": "지붕 위 비닐 개폐 파이프와 천장 비닐 마찰·마모 부위 2곳 보수 테이프 부착",
-        "labor": "09:30~10:00 (약 30분)"
+        "content": "비가림 하우스 지붕 위 비닐 개폐 파이프와 기존 천장 비닐 마찰·마모 부위 2곳 하우스 보수 테이프 부착 보수 완료",
+        "labor": "1명 / 09:30~10:00 (약 30분)"
       },
       {
         "date": "2026-12-09",
-        "weather": "이슬비 10℃ · 북동풍 초속 3~4m",
-        "crop": "치커리 21포기",
+        "weather": "이슬비 (10℃, 북동풍 초속 3~4m)",
+        "crop": "치커리",
         "kind": "정식·파종",
-        "content": "종묘상 서비스 모종 치커리 21포기 정식 (비트 씨앗 구매 시 증정분)",
-        "labor": "오후 (~17:30)"
+        "content": "종묘상 서비스 모종 치커리 21포기 정식 (2026-12-08 비트 씨앗 구매 시 증정분)",
+        "labor": "1명 / 오후 (~17:30)"
       },
       {
         "date": "2026-12-09",
-        "weather": "이슬비 10~11℃ · 북풍 초속 2m",
+        "weather": "이슬비 (10~11℃, 북풍 초속 2m)",
         "crop": "겨울 감자",
         "kind": "토양·이랑조성",
-        "content": "마지막 4번째 칸 이랑 틀 잡기, 돌 골라 기둥 밑 정리 및 마른 흙에 관수 (미완료)",
-        "labor": "약 2시간 (오전 ~10:35)"
+        "content": "마지막 4번째 칸 이랑 틀 잡기, 돌 골라 기둥 밑 정리 및 건조한 흙 물 뿌리기 (총 4칸 중 3칸 12줄 완료 후 4번째 칸 진행 중 · 미완료)",
+        "labor": "1명 / 약 2시간+ (오전 ~10:35)"
       },
       {
         "date": "2026-12-08",
-        "weather": "흐림 11~14℃ · 북서풍 초속 6~7m",
+        "weather": "흐림 (11~14℃, 북서풍 초속 6~7m)",
         "crop": "겨울 감자",
         "kind": "토양·이랑조성",
-        "content": "세 번째 칸 4이랑 조성 마무리 — 4칸(16줄) 중 3칸(12줄) 완료, 기둥 주변 돌 정리",
-        "labor": "15:10~17:07 (약 2시간)"
+        "content": "세 번째 칸 4이랑 조성 마무리 완료 (총 4칸 16줄 중 3칸 12줄 완료 · 기둥 주변 돌 정리)",
+        "labor": "1명 / 15:10~17:07 (약 2시간)"
       },
       {
         "date": "2026-12-08",
-        "weather": "흐림 11~14℃ · 북서풍 초속 4~5m",
+        "weather": "흐림 (11~14℃, 북서풍 초속 4~5m)",
         "crop": "흰색 민들레",
         "kind": "정식·파종",
         "content": "흰색 민들레 파종 소급 기록 및 발아 현황 확인 (1칸)",

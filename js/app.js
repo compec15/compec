@@ -622,7 +622,7 @@
 
   function boot() {
     if (location.hash && VIEWS.indexOf(location.hash.replace('#', '')) < 0) {
-      history.replaceState(null, '', location.pathname + location.search);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// 등 */ }
     }
     setView(currentView(), { scroll: false });
 
