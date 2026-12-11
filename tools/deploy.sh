@@ -4,7 +4,7 @@
 set -uo pipefail
 
 OWNER="compec15"
-REPO="control-tower"
+REPO="${REPO:-compec}"
 URL="https://${OWNER}.github.io/${REPO}/"
 cd "$(dirname "$0")/.." || exit 1
 
@@ -12,6 +12,7 @@ echo "▶ 1/5 저장소 확인"
 if ! gh repo view "${OWNER}/${REPO}" >/dev/null 2>&1; then
   echo "✗ 저장소 ${OWNER}/${REPO} 가 없습니다."
   echo "  https://github.com/new 에서 이름 ${REPO}, Public, README 없이 만든 뒤 다시 실행하세요."
+  echo "  (다른 이름을 쓰려면 REPO=이름 bash tools/deploy.sh)"
   exit 1
 fi
 
@@ -35,7 +36,7 @@ else
   gh api -X POST "repos/${OWNER}/${REPO}/pages" \
     -f "source[branch]=main" -f "source[path]=/" >/dev/null 2>&1 \
     && echo "· 활성화 요청 완료" \
-    || echo "· API로 활성화하지 못했습니다. Settings → Pages → Source: Deploy from a branch → main / (root) 로 설정해 주세요."
+    || echo "· API로는 활성화할 수 없습니다(GitHub 앱에 pages 권한 없음). 저장소 Settings → Pages에서 한 번 켜주세요."
 fi
 
 echo "▶ 5/5 접속 확인 (최대 90초)"

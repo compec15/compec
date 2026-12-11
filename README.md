@@ -3,8 +3,9 @@
 박용문 사장님(바른해농장 · 서홍애플망고)의 개인 웹 대시보드입니다.
 정적 페이지라 서버 없이 GitHub Pages에서 바로 열리고, 내용은 같은 폴더의 `data.json` 하나로 관리합니다.
 
-- 주소: <https://compec15.github.io/control-tower/>
-- 저장소: <https://github.com/compec15/control-tower>
+- 주소: <https://compec15.github.io/compec/> (GitHub Pages 활성화 후)
+- 저장소: <https://github.com/compec15/compec>
+- 저장소 이름을 `control-tower`로 바꾸면 주소도 `https://compec15.github.io/control-tower/`로 따라 바뀝니다(예전 주소는 자동 리디렉션).
 
 ## 화면 구성
 
@@ -99,7 +100,8 @@ git add data.json && git commit -m "chore: data.json 갱신" && git push
 bash tools/deploy.sh
 ```
 
-스크립트가 `main` push → GitHub Pages 활성화(`source: main / root`) → `https://compec15.github.io/control-tower/` 200 확인까지 합니다.
+스크립트가 `main` push → GitHub Pages 활성화(`source: main / root`) → `https://compec15.github.io/compec/` 200 확인까지 합니다.
+Pages 활성화는 GitHub 앱 권한이 아니라 **저장소 Settings → Pages**에서 한 번 켜야 합니다(아래 참고).
 Pages 반영은 보통 30~60초 걸립니다.
 
 ## 개인정보
@@ -109,6 +111,11 @@ Pages 반영은 보통 30~60초 걸립니다.
   시트 링크는 로그인한 본인 계정에서만 열립니다.
 - 농장 매출·경영비 같은 사업 금액도 이 화면에는 넣지 않고 시트에서 확인하도록 두었습니다.
 - PIN 잠금은 걸지 않았습니다(사용자 지시). 나중에 필요하면 정적 페이지 한정으로 간단한 잠금을 추가할 수 있습니다.
+
+## Pages 켜기 (한 번만)
+
+저장소 → **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → **Save**.
+1~2분 뒤 위 주소가 열립니다. 이후에는 `data.json`을 push할 때마다 자동으로 다시 배포됩니다.
 
 ## 날씨 출처
 
