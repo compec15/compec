@@ -5,67 +5,59 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-12T08:36:16+09:00",
+  "updatedAt": "2026-12-13T08:35:06+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-12T08:36",
-      "code": "mostly-cloudy",
-      "condition": "구름 많음",
-      "tempC": 5,
-      "feelsC": 3,
-      "humidity": 79,
-      "windKmh": 10,
+      "observed": "2026-12-13T08:32",
+      "code": "cloudy",
+      "condition": "흐림",
+      "tempC": 6,
+      "feelsC": 5,
+      "humidity": 78,
+      "windKmh": 6,
       "windDir": "북풍"
     },
     "today": {
-      "date": "2026-12-12",
-      "code": "partly-cloudy",
-      "condition": "구름 조금",
-      "highC": 10,
-      "lowC": 4,
-      "precipChance": 0,
-      "sunrise": "07:30",
+      "date": "2026-12-13",
+      "code": "drizzle",
+      "condition": "이슬비",
+      "highC": 9,
+      "lowC": 5,
+      "precipChance": 96,
+      "sunrise": "07:31",
       "sunset": "17:23"
     },
     "days": [
-      {
-        "date": "2026-12-12",
-        "code": "partly-cloudy",
-        "condition": "구름 조금",
-        "highC": 10,
-        "lowC": 4,
-        "precipChance": 0
-      },
       {
         "date": "2026-12-13",
         "code": "drizzle",
         "condition": "이슬비",
         "highC": 9,
         "lowC": 5,
-        "precipChance": 90
+        "precipChance": 96
       },
       {
         "date": "2026-12-14",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 10,
-        "lowC": 6,
-        "precipChance": 89
+        "highC": 9,
+        "lowC": 7,
+        "precipChance": 86
       },
       {
         "date": "2026-12-15",
         "code": "drizzle",
         "condition": "이슬비",
         "highC": 9,
-        "lowC": 5,
-        "precipChance": 61
+        "lowC": 6,
+        "precipChance": 57
       },
       {
         "date": "2026-12-16",
-        "code": "rain",
-        "condition": "비",
+        "code": "drizzle",
+        "condition": "이슬비",
         "highC": 10,
         "lowC": 6,
         "precipChance": 90
@@ -76,26 +68,34 @@
         "condition": "이슬비",
         "highC": 10,
         "lowC": 6,
-        "precipChance": 74
+        "precipChance": 61
       },
       {
         "date": "2026-12-18",
-        "code": "mostly-cloudy",
-        "condition": "구름 많음",
-        "highC": 9,
-        "lowC": 4,
+        "code": "cloudy",
+        "condition": "흐림",
+        "highC": 10,
+        "lowC": 5,
         "precipChance": 0
+      },
+      {
+        "date": "2026-12-19",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 7,
+        "lowC": 2,
+        "precipChance": 67
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-12T08:00:00+09:00",
+      "observed": "2026-12-13T08:00:00+09:00",
       "pm10": {
-        "value": 28.0,
-        "grade": "좋음"
+        "value": 31.0,
+        "grade": "보통"
       },
       "pm25": {
-        "value": 20.0,
+        "value": 27.0,
         "grade": "보통"
       }
     },
@@ -328,6 +328,14 @@
     },
     "logs": [
       {
+        "date": "2026-12-12",
+        "weather": "대체로 흐림 (9~10℃, 북풍 초속 3m)",
+        "crop": "겨울 감자",
+        "kind": "토양·이랑조성",
+        "content": "겨울 감자 밭 4번째 칸 이랑 만들기 2고랑(2이랑) 수작업 완료 (누적 14/16줄, 내일 마무리 예정)",
+        "labor": "1명 / 15:30~17:00 (약 1시간 30분)"
+      },
+      {
         "date": "2026-12-11",
         "weather": "구름 조금 (8~9℃, 북서풍 초속 5m)",
         "crop": "하우스 공통",
@@ -358,14 +366,6 @@
         "kind": "토양·이랑조성",
         "content": "세 번째 칸 4이랑 조성 마무리 완료 (총 4칸 16줄 중 3칸 12줄 완료 · 기둥 주변 돌 정리)",
         "labor": "1명 / 15:10~17:07 (약 2시간)"
-      },
-      {
-        "date": "2026-12-08",
-        "weather": "흐림 (11~14℃, 북서풍 초속 4~5m)",
-        "crop": "흰색 민들레",
-        "kind": "정식·파종",
-        "content": "흰색 민들레 파종 소급 기록 및 발아 현황 확인 (1칸)",
-        "labor": "1명"
       }
     ]
   },
