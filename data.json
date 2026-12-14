@@ -5,17 +5,17 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-14T10:27:18+09:00",
+  "updatedAt": "2026-12-14T14:11:46+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-14T10:22",
+      "observed": "2026-12-14T14:11",
       "code": "drizzle",
       "condition": "이슬비",
-      "tempC": 8,
-      "feelsC": 6,
-      "humidity": 86,
+      "tempC": 9,
+      "feelsC": 7,
+      "humidity": 87,
       "windKmh": 7,
       "windDir": "북풍"
     },
@@ -25,7 +25,7 @@
       "condition": "이슬비",
       "highC": 9,
       "lowC": 7,
-      "precipChance": 99,
+      "precipChance": 100,
       "sunrise": "07:32",
       "sunset": "17:24"
     },
@@ -36,15 +36,15 @@
         "condition": "이슬비",
         "highC": 9,
         "lowC": 7,
-        "precipChance": 99
+        "precipChance": 100
       },
       {
         "date": "2026-12-15",
-        "code": "mostly-cloudy",
-        "condition": "구름 많음",
-        "highC": 10,
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 9,
         "lowC": 6,
-        "precipChance": 47
+        "precipChance": 56
       },
       {
         "date": "2026-12-16",
@@ -60,42 +60,42 @@
         "condition": "이슬비",
         "highC": 9,
         "lowC": 6,
-        "precipChance": 80
+        "precipChance": 73
       },
       {
         "date": "2026-12-18",
-        "code": "cloudy",
-        "condition": "흐림",
+        "code": "mostly-cloudy",
+        "condition": "구름 많음",
         "highC": 8,
-        "lowC": 3,
+        "lowC": 2,
         "precipChance": 0
       },
       {
         "date": "2026-12-19",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 5,
-        "lowC": 1,
-        "precipChance": 40
+        "highC": 4,
+        "lowC": 0,
+        "precipChance": 37
       },
       {
         "date": "2026-12-20",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 7,
+        "highC": 8,
         "lowC": 1,
-        "precipChance": 65
+        "precipChance": 63
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-14T10:00:00+09:00",
+      "observed": "2026-12-14T13:00:00+09:00",
       "pm10": {
         "value": 25.0,
         "grade": "좋음"
       },
       "pm25": {
-        "value": 25.0,
+        "value": 22.0,
         "grade": "보통"
       }
     },
@@ -103,6 +103,17 @@
     "airAttribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
   },
   "schedule": [
+    {
+      "id": "puh3plp5fuk764jvmv4poq5jl0",
+      "date": "2026-12-15",
+      "time": "10:30",
+      "endTime": "12:00",
+      "allDay": false,
+      "title": "로컬푸드 생산자 협의회 (임원 선출)",
+      "location": "해남군 로컬푸드 직매장 2층 (전남 해남군 해남읍 구교3길 4)",
+      "kind": "event",
+      "note": ""
+    },
     {
       "id": "2v8j5b7bvgntduf6b3fsan7pes",
       "date": "2026-12-16",
