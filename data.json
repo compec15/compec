@@ -5,46 +5,38 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-16T08:35:47+09:00",
+  "updatedAt": "2026-12-17T08:36:24+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-16T08:31",
-      "code": "drizzle",
-      "condition": "이슬비",
+      "observed": "2026-12-17T08:31",
+      "code": "mostly-cloudy",
+      "condition": "구름 많음",
       "tempC": 7,
-      "feelsC": 5,
-      "humidity": 93,
-      "windKmh": 8,
-      "windDir": "북풍"
+      "feelsC": 1,
+      "humidity": 77,
+      "windKmh": 21,
+      "windDir": "북서풍"
     },
     "today": {
-      "date": "2026-12-16",
-      "code": "rain",
-      "condition": "비",
+      "date": "2026-12-17",
+      "code": "drizzle",
+      "condition": "이슬비",
       "highC": 8,
-      "lowC": 6,
-      "precipChance": 100,
-      "sunrise": "07:33",
-      "sunset": "17:24"
+      "lowC": 5,
+      "precipChance": 74,
+      "sunrise": "07:34",
+      "sunset": "17:25"
     },
     "days": [
-      {
-        "date": "2026-12-16",
-        "code": "rain",
-        "condition": "비",
-        "highC": 8,
-        "lowC": 6,
-        "precipChance": 100
-      },
       {
         "date": "2026-12-17",
         "code": "drizzle",
         "condition": "이슬비",
         "highC": 8,
         "lowC": 5,
-        "precipChance": 47
+        "precipChance": 74
       },
       {
         "date": "2026-12-18",
@@ -58,25 +50,25 @@
         "date": "2026-12-19",
         "code": "cloudy",
         "condition": "Flurries",
-        "highC": 5,
-        "lowC": 1,
-        "precipChance": 52
+        "highC": 4,
+        "lowC": 0,
+        "precipChance": 43
       },
       {
         "date": "2026-12-20",
-        "code": "cloudy",
-        "condition": "Flurries",
-        "highC": 6,
-        "lowC": 0,
-        "precipChance": 79
+        "code": "snow",
+        "condition": "눈",
+        "highC": 5,
+        "lowC": -1,
+        "precipChance": 64
       },
       {
         "date": "2026-12-21",
-        "code": "drizzle",
-        "condition": "이슬비",
+        "code": "cloudy",
+        "condition": "Flurries",
         "highC": 7,
         "lowC": 2,
-        "precipChance": 55
+        "precipChance": 48
       },
       {
         "date": "2026-12-22",
@@ -85,35 +77,32 @@
         "highC": 8,
         "lowC": 1,
         "precipChance": 0
+      },
+      {
+        "date": "2026-12-23",
+        "code": "mostly-cloudy",
+        "condition": "구름 많음",
+        "highC": 9,
+        "lowC": 2,
+        "precipChance": 0
       }
     ],
     "air": {
-      "station": "",
-      "observed": "",
+      "station": "해남읍",
+      "observed": "2026-12-17T08:00:00+09:00",
       "pm10": {
-        "value": null,
-        "grade": ""
+        "value": 21.0,
+        "grade": "좋음"
       },
       "pm25": {
-        "value": null,
-        "grade": ""
+        "value": 15.0,
+        "grade": "좋음"
       }
     },
     "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
     "airAttribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
   },
   "schedule": [
-    {
-      "id": "2v8j5b7bvgntduf6b3fsan7pes",
-      "date": "2026-12-16",
-      "time": "13:00",
-      "endTime": "15:00",
-      "allDay": false,
-      "title": "🧁 전남신용보증재단 디저트 멘토링 (2회차 · 실습)",
-      "location": "광주 솜씨락",
-      "kind": "mentoring",
-      "note": "1회차(11-30)에 이어 직접 가공품을 만들어 보는 실습"
-    },
     {
       "id": "moonphase+1797486180000",
       "date": "2026-12-17",
