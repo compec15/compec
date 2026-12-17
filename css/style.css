@@ -1293,6 +1293,8 @@ svg { display: block; }
   .goal-products { grid-template-columns: minmax(0, 1fr); }
   .goal-stage { margin-left: 0; }
   .goal-h { flex-wrap: wrap; }
+  .goal-cols { gap: 15px; }
+  .goal-cols .goal-col:first-child { order: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
