@@ -84,7 +84,8 @@
     doc: '<path d="M4.5 19.5V6.5a2 2 0 0 1 2-2h6.5l5 5v10a2 2 0 0 1-2 2h-9.5a2 2 0 0 1-2-2z"/><path d="M13 4.5v5h5"/>',
     shop: '<path d="M4 8.5h16l-1 11.5H5z"/><path d="M8.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"/>',
     arrow: '<path d="M7 17 17 7M9 7h8v8"/>',
-    pin: '<path d="M12 21s6.5-5.3 6.5-10.5A6.5 6.5 0 0 0 5.5 10.5C5.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/>'
+    pin: '<path d="M12 21s6.5-5.3 6.5-10.5A6.5 6.5 0 0 0 5.5 10.5C5.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/>',
+    target: '<circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.5"/>'
   };
 
   function ico(name, size) {
@@ -198,6 +199,18 @@
         icon: 'check',
         title: '최근 작업 · ' + dateLabel(log.date) + ' ' + log.crop + ' — ' + log.content,
         desc: [log.kind, log.labor].filter(Boolean).join(' · ')
+      });
+    }
+
+    // 2027년 핵심 목표
+    var g = data.goal2027;
+    if (g && g.title) {
+      var nextStep = (g.steps || []).filter(function (s) { return s.status === 'next'; })[0];
+      items.push({
+        tone: 'mango',
+        icon: 'target',
+        title: '2027년 목표 · ' + g.title + (g.stage ? ' (' + g.stage + ')' : ''),
+        desc: nextStep ? '다음 단계 · ' + nextStep.label : (g.summary || '')
       });
     }
 
@@ -499,6 +512,8 @@
 
     var h = f.house || {};
     var s = h.summary || {};
+    var cnt = $('#house-count');
+    if (cnt) cnt.textContent = s.registered != null ? '등록 ' + s.registered + '종' : '';
     $('#house-summary').innerHTML =
       '<div class="stat is-mint"><div class="k">재배 중</div><div class="v">' + (s.growing != null ? s.growing : '-') + '<small>종</small></div></div>' +
       '<div class="stat is-sky"><div class="k">수확 완료</div><div class="v">' + (s.harvested != null ? s.harvested : '-') + '<small>종</small></div></div>' +
@@ -543,6 +558,86 @@
     if (status.indexOf('수확') >= 0) return 'pill-done';
     if (status.indexOf('재배') >= 0) return 'pill-growing';
     return 'pill-prep';
+  }
+
+  /* ---------------- 렌더: 2027년 핵심 목표 ---------------- */
+
+  var STEP_PATH = {
+    done: '<path d="M5 12.6 9.6 17 19 6.8"/>',
+    next: '<path d="M9 6.5l5.5 5.5L9 17.5"/>',
+    doing: '<circle cx="12" cy="12" r="7.6"/><path d="M12 8.2V12l2.8 1.8"/>',
+    todo: '<rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4.4"/>'
+  };
+
+  function stepIco(status) {
+    return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (STEP_PATH[status] || STEP_PATH.todo) + '</svg>';
+  }
+
+  function shortDate(s) {
+    var d = parseDate(s);
+    return d ? (d.getMonth() + 1) + '/' + d.getDate() : (s || '');
+  }
+
+  function renderGoal() {
+    var g = DATA.goal2027;
+    var boxes = [$('#goal2027'), $('#goal2027-farm')];
+    if (!g || !(g.products || []).length) {
+      boxes.forEach(function (b) { if (b) b.hidden = true; });
+      return;
+    }
+
+    var products = (g.products || []).map(function (p) {
+      return '<div class="goal-prod tone-' + esc(p.tone || 'mango') + '">' +
+        '<div class="gp-top"><span class="gp-name">' + esc(p.name) + '</span>' +
+        '<span class="gp-spec">' + esc(p.spec || '미정') + '</span></div>' +
+        '<ul class="gp-facts">' + (p.facts || []).map(function (f) {
+          return '<li>' + esc(f) + '</li>';
+        }).join('') + '</ul></div>';
+    }).join('');
+
+    var done = (g.done || []).map(function (d) {
+      return '<li class="goal-done-item"><span class="gd-date">' + esc(shortDate(d.date)) + '</span>' +
+        '<span class="gd-text">' + esc(d.text) + '</span></li>';
+    }).join('');
+
+    var steps = (g.steps || []).map(function (s) {
+      var st = s.status || 'todo';
+      return '<li class="goal-step is-' + esc(st) + '"><span class="goal-chk">' + stepIco(st) + '</span>' +
+        '<span class="gs-text">' + esc(s.label) + '</span>' +
+        (st === 'next' ? '<span class="gs-flag">다음</span>' :
+          st === 'doing' ? '<span class="gs-flag">진행 중</span>' :
+          st === 'done' ? '<span class="gs-flag">완료</span>' : '') +
+        '</li>';
+    }).join('');
+
+    var html =
+      '<header class="card-head">' +
+      '<span class="dot dot-mango" aria-hidden="true"></span>' +
+      '<h2>🎯 ' + esc(g.label || '2027년 핵심 목표') + ' · ' + esc(g.title || '') + '</h2>' +
+      (g.docUrl ? '<a class="card-link" href="' + esc(g.docUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(g.docLabel || '기획서 열기') + ' ↗</a>' : '') +
+      '</header>' +
+      '<p class="goal-lede">' + esc(g.summary || '') + '</p>' +
+      '<div class="goal-products">' + products + '</div>' +
+      '<div class="goal-cols">' +
+      '<div class="goal-col">' +
+      '<h3 class="goal-h">지금까지 <span class="goal-count">' + (g.done || []).length + '건</span></h3>' +
+      '<ul class="goal-done-list">' + done + '</ul>' +
+      '</div>' +
+      '<div class="goal-col">' +
+      '<h3 class="goal-h">다음 단계' + (g.stage ? ' <span class="goal-stage">' + esc(g.stage) + '</span>' : '') + '</h3>' +
+      '<ul class="goal-steps">' + steps + '</ul>' +
+      '</div>' +
+      '</div>' +
+      (g.note ? '<p class="goal-note">' + esc(g.note) + '</p>' : '');
+
+    boxes.forEach(function (b) {
+      if (!b) return;
+      b.hidden = false;
+      b.innerHTML = html;
+    });
   }
 
   /* ---------------- 렌더: 링크 ---------------- */
@@ -606,6 +701,7 @@
     renderQuickLinks();
     renderCalendar();
     renderFarm();
+    renderGoal();
     renderLinks();
 
     setView(currentView(), { scroll: false });

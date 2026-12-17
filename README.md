@@ -11,10 +11,10 @@
 
 | 뷰 | 내용 |
 | --- | --- |
-| 홈 | 오늘의 핵심 브리핑, 해남 북평면 날씨(7일·미세먼지), 다가오는 일정 TOP 3, 겨울 감자 진행률, 빠른 바로가기 |
+| 홈 | 오늘의 핵심 브리핑, 해남 북평면 날씨(7일·미세먼지), 다가오는 일정 TOP 3, 겨울 감자 진행률, 빠른 바로가기 + 🎯 2027년 핵심 목표 카드 |
 | 캘린더 · 알림 | 구글 캘린더에서 가져온 향후 14일 일정 + 등록해 둔 알림(디데이) |
-| 농장 · 하우스 | 800평 애플망고 개요, 600평 비가림 하우스 작물 12종, 최근 작업일지 5건 |
-| 시트 · 채널 | 구글 시트 3종, 네이버 블로그, 카페24 자사몰, 스마트스토어 바로가기 |
+| 농장 · 하우스 | 🎯 2027년 핵심 목표 카드, 800평 애플망고 개요, 600평 비가림 하우스 작물 현황, 최근 작업일지 5건 |
+| 시트 · 채널 | 문서(상품화 기획서), 구글 시트 3종, 네이버 블로그, 카페24 자사몰, 스마트스토어 바로가기 |
 
 - **PC(768px 이상)**: 왼쪽 고정 사이드바 + 넓은 본문
 - **스마트폰(768px 미만)**: 상단 로고·제목 + 한 줄 탭 메뉴
@@ -64,7 +64,14 @@ control-tower/
     "potato": { "cellsTotal", "cellsDone", "cellRows", "rowsTotal", "rowsDone", "note", "window", "seed" },
     "logs": [ { "date", "weather", "crop", "kind", "content", "labor" } ]   // 최신순 5건
   },
-  "links": [ { "group", "items": [ { "label", "desc", "url", "icon", "tone" } ] } ]
+  "links": [ { "group", "items": [ { "label", "desc", "url", "icon", "tone" } ] } ],
+  "goal2027": {
+    "label": "2027년 핵심 목표", "title": "망고청 · 망고 젤리 스틱 상품화",
+    "summary", "stage", "docUrl", "docLabel", "note",
+    "products": [ { "name", "tone", "facts": [], "spec" } ],
+    "done":     [ { "date", "text" } ],
+    "steps":    [ { "label", "status": "next|doing|todo" } ]
+  }
 }
 ```
 
@@ -79,6 +86,7 @@ control-tower/
 - 알림 추가: `reminders` 배열에 `{date, time, title, type, note}` 한 줄 추가
 - 링크 추가: `links[].items`에 카드 한 줄 추가
 - 일정 메모: `schedule[]`의 해당 `id` 항목 `note` 수정 (자동 갱신 때 `id` 기준으로 유지됩니다)
+- 2027년 목표 진행 상황: `data.json`의 `goal2027.steps[].status`를 `todo` → `doing` → `done`으로 바꾸면 카드에 바로 반영됩니다. 단, `goal2027` 블록이 통째로 비면 `update-data.py`가 `GOAL_2027` 기본값으로 되살리므로 내용은 `tools/update-data.py`의 `GOAL_2027`도 같이 고쳐 주세요.
 
 ## 매일 자동 갱신
 

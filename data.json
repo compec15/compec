@@ -5,18 +5,18 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-17T14:03:41+09:00",
+  "updatedAt": "2026-12-17T15:10:04+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-17T14:03",
+      "observed": "2026-12-17T15:10",
       "code": "cloudy",
-      "condition": "Windy",
-      "tempC": 9,
+      "condition": "흐림",
+      "tempC": 8,
       "feelsC": 0,
       "humidity": 63,
-      "windKmh": 26,
+      "windKmh": 24,
       "windDir": "북서풍"
     },
     "today": {
@@ -24,8 +24,8 @@
       "code": "drizzle",
       "condition": "이슬비",
       "highC": 9,
-      "lowC": 5,
-      "precipChance": 75,
+      "lowC": 4,
+      "precipChance": 76,
       "sunrise": "07:34",
       "sunset": "17:25"
     },
@@ -35,8 +35,8 @@
         "code": "drizzle",
         "condition": "이슬비",
         "highC": 9,
-        "lowC": 5,
-        "precipChance": 75
+        "lowC": 4,
+        "precipChance": 76
       },
       {
         "date": "2026-12-18",
@@ -50,9 +50,9 @@
         "date": "2026-12-19",
         "code": "cloudy",
         "condition": "Flurries",
-        "highC": 4,
+        "highC": 5,
         "lowC": 0,
-        "precipChance": 42
+        "precipChance": 44
       },
       {
         "date": "2026-12-20",
@@ -68,14 +68,14 @@
         "condition": "Flurries",
         "highC": 7,
         "lowC": 2,
-        "precipChance": 51
+        "precipChance": 49
       },
       {
         "date": "2026-12-22",
         "code": "partly-cloudy",
         "condition": "구름 조금",
         "highC": 9,
-        "lowC": 1,
+        "lowC": 0,
         "precipChance": 0
       },
       {
@@ -89,13 +89,13 @@
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-17T13:00:00+09:00",
+      "observed": "2026-12-17T14:00:00+09:00",
       "pm10": {
         "value": 26.0,
         "grade": "좋음"
       },
       "pm25": {
-        "value": 24.0,
+        "value": 19.0,
         "grade": "보통"
       }
     },
@@ -368,6 +368,18 @@
   },
   "links": [
     {
+      "group": "문서",
+      "items": [
+        {
+          "label": "2027년 가공품 상품화 기획서",
+          "desc": "망고청 · 망고 젤리 스틱 상품화 목표와 로드맵",
+          "url": "https://docs.google.com/document/d/1QSYR0IvVhBh3CFddByg5OxigUc9XPLouR1VtoQWD6II/edit",
+          "icon": "doc",
+          "tone": "mango"
+        }
+      ]
+    },
+    {
       "group": "구글 시트",
       "items": [
         {
@@ -419,5 +431,84 @@
         }
       ]
     }
-  ]
+  ],
+  "goal2027": {
+    "label": "2027년 핵심 목표",
+    "title": "망고청 · 망고 젤리 스틱 상품화",
+    "summary": "생과 수확기(6~8월) 밖에서도 팔 수 있는 가공품 2종을 2027년에 내놓는다",
+    "stage": "시제품 완료 · 규격 확정 대기",
+    "docUrl": "https://docs.google.com/document/d/1QSYR0IvVhBh3CFddByg5OxigUc9XPLouR1VtoQWD6II/edit",
+    "docLabel": "상품화 기획서 열기",
+    "products": [
+      {
+        "name": "망고청",
+        "tone": "mango",
+        "facts": [
+          "스파우트 파우치 3개 시제품",
+          "진한 농도 · 식빵에 발라도 좋을 맛",
+          "2026-12-17 냉동 보관 테스트 시작"
+        ],
+        "spec": "용기 규격 · 용량 미정"
+      },
+      {
+        "name": "망고 젤리 스틱",
+        "tone": "mint",
+        "facts": [
+          "시제품 6개 · 맛 만족",
+          "지금은 크기가 커서 소형 규격으로 줄일 예정",
+          "규격 확정 후 포장 디자인 시안"
+        ],
+        "spec": "스틱 규격 · 중량 미정"
+      }
+    ],
+    "done": [
+      {
+        "date": "2026-11-30",
+        "text": "디저트 메뉴개발 멘토링 1회차"
+      },
+      {
+        "date": "2026-12-09",
+        "text": "땅끝이랑협동조합 가입"
+      },
+      {
+        "date": "2026-12-09",
+        "text": "즉석판매제조·가공업 요건 확인"
+      },
+      {
+        "date": "2026-12-16",
+        "text": "멘토링 2회차 실습 · 망고 4.4kg로 2종 제조"
+      },
+      {
+        "date": "2026-12-17",
+        "text": "숙성 완료 · 냉동 보관 테스트"
+      }
+    ],
+    "steps": [
+      {
+        "label": "스틱 크기·용량과 망고청 용기 규격 확정",
+        "status": "next"
+      },
+      {
+        "label": "포장 디자인·라벨 시안 제작",
+        "status": "todo"
+      },
+      {
+        "label": "가공지원센터 가공창업 교육 · 땅끝이랑협동조합 생산 연계",
+        "status": "todo"
+      },
+      {
+        "label": "식품위생교육·보건증·영업신고",
+        "status": "todo"
+      },
+      {
+        "label": "냉동·해동 식감 · 유통기한 · 원가·판매가",
+        "status": "doing"
+      },
+      {
+        "label": "판매 채널 등록 (스마트스토어·카페24·로컬푸드·아이디어스)",
+        "status": "todo"
+      }
+    ],
+    "note": "규격·원가·판매가·유통기한은 아직 미정입니다. 정해지는 대로 이 카드에 반영합니다."
+  }
 }
