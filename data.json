@@ -5,27 +5,27 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-17T08:36:24+09:00",
+  "updatedAt": "2026-12-17T14:03:41+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-17T08:31",
-      "code": "mostly-cloudy",
-      "condition": "구름 많음",
-      "tempC": 7,
-      "feelsC": 1,
-      "humidity": 77,
-      "windKmh": 21,
+      "observed": "2026-12-17T14:03",
+      "code": "cloudy",
+      "condition": "Windy",
+      "tempC": 9,
+      "feelsC": 0,
+      "humidity": 63,
+      "windKmh": 26,
       "windDir": "북서풍"
     },
     "today": {
       "date": "2026-12-17",
       "code": "drizzle",
       "condition": "이슬비",
-      "highC": 8,
+      "highC": 9,
       "lowC": 5,
-      "precipChance": 74,
+      "precipChance": 75,
       "sunrise": "07:34",
       "sunset": "17:25"
     },
@@ -34,9 +34,9 @@
         "date": "2026-12-17",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 8,
+        "highC": 9,
         "lowC": 5,
-        "precipChance": 74
+        "precipChance": 75
       },
       {
         "date": "2026-12-18",
@@ -52,7 +52,7 @@
         "condition": "Flurries",
         "highC": 4,
         "lowC": 0,
-        "precipChance": 43
+        "precipChance": 42
       },
       {
         "date": "2026-12-20",
@@ -60,7 +60,7 @@
         "condition": "눈",
         "highC": 5,
         "lowC": -1,
-        "precipChance": 64
+        "precipChance": 66
       },
       {
         "date": "2026-12-21",
@@ -68,13 +68,13 @@
         "condition": "Flurries",
         "highC": 7,
         "lowC": 2,
-        "precipChance": 48
+        "precipChance": 51
       },
       {
         "date": "2026-12-22",
         "code": "partly-cloudy",
         "condition": "구름 조금",
-        "highC": 8,
+        "highC": 9,
         "lowC": 1,
         "precipChance": 0
       },
@@ -82,21 +82,21 @@
         "date": "2026-12-23",
         "code": "mostly-cloudy",
         "condition": "구름 많음",
-        "highC": 9,
+        "highC": 10,
         "lowC": 2,
         "precipChance": 0
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-17T08:00:00+09:00",
+      "observed": "2026-12-17T13:00:00+09:00",
       "pm10": {
-        "value": 21.0,
+        "value": 26.0,
         "grade": "좋음"
       },
       "pm25": {
-        "value": 15.0,
-        "grade": "좋음"
+        "value": 24.0,
+        "grade": "보통"
       }
     },
     "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
@@ -201,8 +201,8 @@
       "structure": "무가온 비가림 하우스",
       "soil": "사질토 — 자갈이 많지만 물 빠짐이 좋음",
       "summary": {
-        "registered": 12,
-        "growing": 10,
+        "registered": 13,
+        "growing": 11,
         "harvested": 1,
         "preparing": 1
       },
@@ -302,6 +302,14 @@
           "status": "재배 중",
           "planted": "2026-12-09",
           "note": "2026-12-08 종묘상 비트 씨앗 구매 시 서비스 모종 21포기 증정, 2026-12-09 정식"
+        },
+        {
+          "name": "비트",
+          "variety": "테스트(소량)",
+          "scale": "20알(테스트)",
+          "status": "재배 중",
+          "planted": "2026-12-17",
+          "note": "당근 옆 빈 터 소량 테스트 파종 (파종 적기를 지난 시험 재배, 2026-12-08 구매한 비트 씨앗 일부 사용)"
         }
       ]
     },
@@ -316,6 +324,14 @@
       "seed": "씨감자 약 27~32kg (북평농협 연락 대기)"
     },
     "logs": [
+      {
+        "date": "2026-12-17",
+        "weather": "맑음·바람 (5~9℃, 북서풍 초속 8m)",
+        "crop": "비트",
+        "kind": "정식·파종",
+        "content": "당근 옆 빈 터를 잘 다진 뒤 비트 씨앗 약 20알 테스트 파종 및 관수(물 주기)",
+        "labor": "1명 / -"
+      },
       {
         "date": "2026-12-14",
         "weather": "이슬비 (7~10℃, 북풍 초속 3m)",
@@ -347,14 +363,6 @@
         "kind": "정식·파종",
         "content": "종묘상 서비스 모종 치커리 21포기 정식 (2026-12-08 비트 씨앗 구매 시 증정분)",
         "labor": "1명 / 오후 (~17:30)"
-      },
-      {
-        "date": "2026-12-09",
-        "weather": "이슬비 (10~11℃, 북풍 초속 2m)",
-        "crop": "겨울 감자",
-        "kind": "토양·이랑조성",
-        "content": "마지막 4번째 칸 이랑 틀 잡기, 돌 골라 기둥 밑 정리 및 건조한 흙 물 뿌리기 (총 4칸 중 3칸 12줄 완료 후 4번째 칸 진행 중 · 미완료)",
-        "labor": "1명 / 약 2시간+ (오전 ~10:35)"
       }
     ]
   },
