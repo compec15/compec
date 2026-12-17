@@ -5,39 +5,31 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-17T15:10:04+09:00",
+  "updatedAt": "2026-12-18T08:34:51+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-17T15:10",
+      "observed": "2026-12-18T08:31",
       "code": "cloudy",
       "condition": "흐림",
-      "tempC": 8,
-      "feelsC": 0,
-      "humidity": 63,
-      "windKmh": 24,
+      "tempC": 4,
+      "feelsC": 2,
+      "humidity": 84,
+      "windKmh": 10,
       "windDir": "북서풍"
     },
     "today": {
-      "date": "2026-12-17",
-      "code": "drizzle",
-      "condition": "이슬비",
-      "highC": 9,
-      "lowC": 4,
-      "precipChance": 76,
+      "date": "2026-12-18",
+      "code": "cloudy",
+      "condition": "흐림",
+      "highC": 8,
+      "lowC": 3,
+      "precipChance": 0,
       "sunrise": "07:34",
       "sunset": "17:25"
     },
     "days": [
-      {
-        "date": "2026-12-17",
-        "code": "drizzle",
-        "condition": "이슬비",
-        "highC": 9,
-        "lowC": 4,
-        "precipChance": 76
-      },
       {
         "date": "2026-12-18",
         "code": "cloudy",
@@ -49,32 +41,32 @@
       {
         "date": "2026-12-19",
         "code": "cloudy",
-        "condition": "Flurries",
-        "highC": 5,
+        "condition": "흐림",
+        "highC": 4,
         "lowC": 0,
-        "precipChance": 44
+        "precipChance": 0
       },
       {
         "date": "2026-12-20",
-        "code": "snow",
-        "condition": "눈",
-        "highC": 5,
-        "lowC": -1,
-        "precipChance": 66
+        "code": "mostly-cloudy",
+        "condition": "구름 많음",
+        "highC": 4,
+        "lowC": -2,
+        "precipChance": 0
       },
       {
         "date": "2026-12-21",
-        "code": "cloudy",
-        "condition": "Flurries",
-        "highC": 7,
-        "lowC": 2,
-        "precipChance": 49
+        "code": "mostly-clear",
+        "condition": "대체로 맑음",
+        "highC": 6,
+        "lowC": 0,
+        "precipChance": 0
       },
       {
         "date": "2026-12-22",
         "code": "partly-cloudy",
         "condition": "구름 조금",
-        "highC": 9,
+        "highC": 8,
         "lowC": 0,
         "precipChance": 0
       },
@@ -82,20 +74,28 @@
         "date": "2026-12-23",
         "code": "mostly-cloudy",
         "condition": "구름 많음",
+        "highC": 9,
+        "lowC": 1,
+        "precipChance": 0
+      },
+      {
+        "date": "2026-12-24",
+        "code": "partly-cloudy",
+        "condition": "구름 조금",
         "highC": 10,
-        "lowC": 2,
+        "lowC": 3,
         "precipChance": 0
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-17T14:00:00+09:00",
+      "observed": "2026-12-18T08:00:00+09:00",
       "pm10": {
-        "value": 26.0,
-        "grade": "좋음"
+        "value": null,
+        "grade": ""
       },
       "pm25": {
-        "value": 19.0,
+        "value": 22.0,
         "grade": "보통"
       }
     },
@@ -103,17 +103,6 @@
     "airAttribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
   },
   "schedule": [
-    {
-      "id": "moonphase+1797486180000",
-      "date": "2026-12-17",
-      "time": "",
-      "endTime": "",
-      "allDay": true,
-      "title": "상현달 14:43",
-      "location": "",
-      "kind": "moon",
-      "note": "달의 위상 (참고)"
-    },
     {
       "id": "20261224_ffjorlipd0ccinupc1n986oapc",
       "date": "2026-12-24",
@@ -145,6 +134,28 @@
       "title": "크리스마스",
       "location": "",
       "kind": "holiday",
+      "note": ""
+    },
+    {
+      "id": "20261231_1csv83v0c999du06aha7lnb8gs",
+      "date": "2026-12-31",
+      "time": "",
+      "endTime": "",
+      "allDay": true,
+      "title": "섣달 그믐날",
+      "location": "",
+      "kind": "moon",
+      "note": ""
+    },
+    {
+      "id": "moonphase+1798657140000",
+      "date": "2026-12-31",
+      "time": "",
+      "endTime": "",
+      "allDay": true,
+      "title": "하현달 03:59",
+      "location": "",
+      "kind": "moon",
       "note": ""
     }
   ],
