@@ -424,6 +424,13 @@
           "url": "https://docs.google.com/spreadsheets/d/1stTZLs7_W27NG0V99a6Pbgr2wincCuzqoi3N_95I4vE/edit",
           "icon": "sheet",
           "tone": "sky"
+        },
+        {
+          "label": "서홍애플망고 시설재배력 (800평)",
+          "desc": "표준재배력 틀 + 2026년 실측·2027년 5년차 시비 환산 · 월별 체크 (본인 계정 로그인 시 열림)",
+          "url": "https://docs.google.com/spreadsheets/d/1Kwxtl1TSpRg3rfDNw1lsCNw2mAnp7kXXUXeszX1M3Us/edit",
+          "icon": "sheet",
+          "tone": "mango"
         }
       ]
     },

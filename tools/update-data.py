@@ -107,6 +107,56 @@ GOAL_2027 = {
 
 
 # --------------------------------------------------------------------------
+# 고정 바로가기 (시트·채널 탭)
+#   날씨·일정·농장 데이터를 다시 써도 이 카드가 빠지지 않도록 매번 확인해 채운다.
+#   비공개 시트라도 링크만 두고 시트 내용·금액은 여기에 적지 않는다.
+# --------------------------------------------------------------------------
+
+FIXED_LINKS = [
+    {
+        "group": "구글 시트",
+        "item": {
+            "label": "서홍애플망고 시설재배력 (800평)",
+            "desc": (
+                "표준재배력 틀 + 2026년 실측·2027년 5년차 시비 환산 · 월별 체크 "
+                "(본인 계정 로그인 시 열림)"
+            ),
+            "url": (
+                "https://docs.google.com/spreadsheets/d/"
+                "1Kwxtl1TSpRg3rfDNw1lsCNw2mAnp7kXXUXeszX1M3Us/edit"
+            ),
+            "icon": "sheet",
+            "tone": "mango",
+        },
+    },
+]
+
+
+def ensure_fixed_links(data: dict) -> None:
+    """고정 바로가기 카드가 links에 없으면 그룹 끝에 넣고, 내용이 다르면 맞춘다."""
+    links = data.setdefault("links", [])
+    for fixed in FIXED_LINKS:
+        item = fixed["item"]
+        group = next((g for g in links if g.get("group") == fixed["group"]), None)
+        if group is None:
+            group = {"group": fixed["group"], "items": []}
+            links.append(group)
+        group.setdefault("items", [])
+        same = next((i for i in group["items"] if i.get("url") == item["url"]), None)
+        if same is None:
+            group["items"].append(json.loads(json.dumps(item)))
+            log(f"· 고정 바로가기 추가: {item['label']}")
+            continue
+        changed = False
+        for key, value in item.items():
+            if same.get(key) != value:
+                same[key] = value
+                changed = True
+        if changed:
+            log(f"· 고정 바로가기 갱신: {item['label']}")
+
+
+# --------------------------------------------------------------------------
 # 공통
 # --------------------------------------------------------------------------
 
@@ -464,6 +514,9 @@ def main() -> int:
     if not isinstance(goal, dict) or not goal.get("products") or not goal.get("steps"):
         data["goal2027"] = json.loads(json.dumps(GOAL_2027))
         log("· 2027년 핵심 목표 블록을 (다시) 채웠습니다.")
+
+    # 0-2) 고정 바로가기(시설재배력 등) — 빠졌거나 내용이 다르면 맞춘다
+    ensure_fixed_links(data)
 
     # 1) 날씨
     w = fetch_weather(args.place)
