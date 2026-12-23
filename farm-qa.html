@@ -242,7 +242,7 @@ picture.ph{display:contents}
 /* ============================================================
    슬라이드 3 · 맛있는 이유
    ============================================================ */
-.reasons{list-style:none; padding:0; display:flex; flex-direction:column; gap:1.6cqh; margin-top:.3em}
+.reasons{list-style:none; padding:0; display:flex; flex-direction:column; gap:1.6cqh; margin-top:.9cqw}
 .reason{display:flex; gap:1.1cqw; align-items:flex-start}
 .reason__n{
   flex:0 0 auto; width:2.6cqw; padding-top:.28em;
@@ -306,8 +306,8 @@ picture.ph{display:contents}
   border:.3cqw solid #FFFBF4; border-radius:.8cqw;
   box-shadow:0 1.2cqh 3cqw rgba(0,0,0,.4);
 }
-.photo-stack__mini--a{left:1.5cqw; bottom:3.4cqh; top:auto; right:auto; transform:rotate(-3.5deg)}
-.photo-stack__mini--b{left:12.9cqw; bottom:4.8cqh; top:auto; right:auto; transform:rotate(2.5deg)}
+.photo-stack__mini--a{left:1.5cqw; bottom:9.6cqh; top:auto; right:auto; transform:rotate(-3.5deg)}
+.photo-stack__mini--b{left:12.9cqw; bottom:11cqh; top:auto; right:auto; transform:rotate(2.5deg)}
 .price-head{display:flex; flex-wrap:wrap; align-items:center; gap:.6em 1em; margin-bottom:.2em}
 .price-cards{display:grid; grid-template-columns:1.5fr 1fr; gap:var(--gap); align-items:stretch; margin-top:.9cqh}
 .price-card{
@@ -315,14 +315,14 @@ picture.ph{display:contents}
   padding:1.6cqh 1.35cqw; box-shadow:0 1.4cqh 3.2cqh -2.4cqh rgba(30,45,35,.26);
   display:flex; flex-direction:column;
 }
-.price-card__head{display:flex; align-items:baseline; justify-content:space-between; gap:.6em; padding-bottom:.55em; border-bottom:1px solid var(--line)}
-.price-card__head h3{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; color:var(--leaf); line-height:1.25}
-.price-card__base{font-size:var(--fs-small); font-weight:800; color:var(--coral); white-space:nowrap}
+.price-card__head{display:flex; flex-direction:column; align-items:flex-start; gap:.08em; padding-bottom:.55em; border-bottom:1px solid var(--line)}
+.price-card__head h3{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; color:var(--leaf); line-height:1.25; white-space:nowrap}
+.price-card__base{font-size:var(--fs-small); font-weight:800; color:var(--coral)}
 .price-list{list-style:none; padding:0; margin:.35em 0 0; display:flex; flex-direction:column}
 .price-list li{
   display:flex; align-items:baseline; justify-content:space-between; gap:1em;
   padding:.4em .5em; border-radius:.65cqw;
-  font-size:var(--fs-body);
+  font-size:1.36cqw;
 }
 .price-list li + li{margin-top:.12em}
 .price-list li.is-base{background:var(--cream-2); font-weight:800; color:var(--leaf)}
@@ -334,7 +334,7 @@ picture.ph{display:contents}
 .price-list__won{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; letter-spacing:-.01em}
 .price-list__won small{font-size:.78em; font-weight:600; margin-left:.15em}
 .price-list li.is-base .price-list__won{color:var(--coral-deep); font-weight:800}
-.price-card--single{justify-content:flex-start}
+.price-card--single{justify-content:space-between}
 .price-card__big{
   font-family:var(--font-serif); font-weight:700; color:var(--leaf);
   font-size:2.5cqw; line-height:1.15; letter-spacing:-.02em; margin-top:.5em;
@@ -380,8 +380,8 @@ picture.ph{display:contents}
 }
 .frame-dark__card img{width:100%; height:100%; object-fit:cover; object-position:center}
 .frame-dark__caption{
-  position:absolute; left:0; right:0; bottom:0; padding:3.2cqh 1cqw 1.3cqh;
-  background:linear-gradient(to top, rgba(10,10,12,.94), rgba(10,10,12,0));
+  position:absolute; left:0; right:0; bottom:0; padding:3.6cqh 1cqw 9.2cqh;
+  background:linear-gradient(to top, rgba(10,10,12,.95) 55%, rgba(10,10,12,0));
   color:#fff; font-size:var(--fs-small); font-weight:600; line-height:1.45; text-align:center;
 }
 
@@ -654,6 +654,8 @@ html.mobile .price-cards{grid-template-columns:1fr; gap:10px}
 html.mobile .price-card{padding:14px 14px; border-radius:12px}
 html.mobile .price-card__head h3{font-size:16px}
 html.mobile .price-list li{font-size:14px; padding:8px 8px}
+html.mobile .price-card__base{font-size:12px}
+html.mobile .price-card--single{justify-content:flex-start}
 html.mobile .price-card__big{font-size:30px}
 html.mobile .price-foot{font-size:12px}
 
