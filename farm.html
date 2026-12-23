@@ -372,13 +372,14 @@ picture.ph{display:contents}
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   border-left:var(--bw) solid var(--amber);
   background:linear-gradient(180deg, rgba(242,165,65,.10), rgba(28,56,43,.06));
+  height:100%; overflow:hidden;
 }
 .frame-dark__card{
-  position:relative; height:100%; max-height:100%; aspect-ratio:901 / 1600; max-width:100%;
+  position:relative; height:calc(100cqh - 3.6cqh); max-width:100%; aspect-ratio:901 / 1600;
   border-radius:var(--r); overflow:hidden; background:#1d1f22;
   box-shadow:0 3cqh 6cqh -2.6cqh rgba(10,15,12,.7);
 }
-.frame-dark__card img{width:100%; height:100%; object-fit:cover; object-position:center}
+.frame-dark__card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center}
 .frame-dark__caption{
   position:absolute; left:0; right:0; bottom:0; padding:3.6cqh 1cqw 9.2cqh;
   background:linear-gradient(to top, rgba(10,10,12,.95) 55%, rgba(10,10,12,0));
@@ -660,7 +661,7 @@ html.mobile .price-card__big{font-size:30px}
 html.mobile .price-foot{font-size:12px}
 
 html.mobile .split--product{--split-cols:1fr}
-html.mobile .frame-dark{border-left:0; border-top:4px solid var(--amber); padding:16px; order:-1}
+html.mobile .frame-dark{border-left:0; border-top:4px solid var(--amber); padding:16px; order:-1; height:auto; overflow:visible}
 html.mobile .frame-dark__card{height:auto; width:78vw; max-width:340px; aspect-ratio:901 / 1600; max-height:none}
 html.mobile .frame-dark__caption{font-size:11px; padding:30px 8px 10px}
 html.mobile .products{grid-template-columns:1fr; gap:10px}
