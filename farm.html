@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해남 서홍 애플망고농장 (바른해농장) · 농장 소개</title>
+<meta name="description" content="전남 해남군 북평면 800평 4연동 하우스, 달마산과 땅끝 바다가 키운 완숙 애플망고 — 해남 서홍 애플망고농장(바른해농장)을 소개합니다.">
+<meta name="theme-color" content="#FFFBF4">
+<meta property="og:title" content="해남 서홍 애플망고농장 — 달마산과 땅끝 바다가 키운 완숙 애플망고">
+<meta property="og:description" content="800평 4연동 하우스에서 나무 위 그물망으로 완숙 수확하는 서홍애플망고. 2026년 선물 상자 안내와 온라인 채널을 한눈에.">
+<meta property="og:image" content="https://compec15.github.io/compec/assets/farm/og-cover.jpg">
+<meta property="og:url" content="https://compec15.github.io/compec/farm.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F2A541'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%A5%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   해남 서홍 애플망고농장 · 발표용 농장 소개서 (16:9 slide deck)
+   TV/모니터(HDMI) 발표용: 슬라이드 = container, 글자 크기는 cqw 단위
+   (1920px 화면에서 1cqw = 19.2px)
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --cream:#FFFBF4;
+  --cream-2:#F6ECDA;
+  --paper:#FFFFFF;
+  --leaf:#1C382B;
+  --leaf-2:#2D5A43;
+  --leaf-soft:#E3ECE1;
+  --amber:#F2A541;
+  --coral:#E06B2E;
+  --coral-deep:#B9501C;
+  --ink:#1E2421;
+  --muted:#6E695B;
+  --line:#E6DAC4;
+  --font-serif:"Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+  --font-sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:var(--ink);
+  background:var(--cream);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit}
+button{font:inherit}
+[hidden]{display:none !important}
+
+/* ---------- 무대 ---------- */
+.stage{
+  position:fixed; inset:0;
+  background:
+    radial-gradient(58% 52% at 100% 0%, rgba(242,165,65,.20), transparent 72%),
+    radial-gradient(50% 46% at 0% 100%, rgba(28,56,43,.10), transparent 72%),
+    var(--cream);
+  overflow:hidden;
+}
+
+/* ---------- 슬라이드 ---------- */
+.slide{
+  position:absolute; inset:0; margin:auto;
+  width:min(100vw, calc(100dvh * 16 / 9));
+  height:min(100dvh, calc(100vw * 9 / 16));
+  container-type:size;
+  opacity:0; visibility:hidden; pointer-events:none; z-index:1;
+  transition:opacity .45s ease, visibility 0s linear .45s;
+  overflow:hidden;
+  word-break:keep-all;
+  line-height:1.5;
+  letter-spacing:-.01em;
+  /* typography & spacing tokens (TV) */
+  --fs-h1:5.8cqw;
+  --fs-h2:3.5cqw;
+  --fs-h3:1.6cqw;
+  --fs-big:2.35cqw;
+  --fs-lead:1.4cqw;
+  --fs-body:1.24cqw;
+  --fs-small:0.95cqw;
+  --fs-eyebrow:0.98cqw;
+  --pad-x:4.3cqw;
+  --pad-t:4.4cqh;
+  --pad-b:8.6cqh;
+  --gap:1.05cqw;
+  --r:1.2cqw;
+  --bw:0.28cqw;
+  --cap-x:2cqw;
+  --cap-y:2.2cqh;
+}
+.slide.is-active{opacity:1; visibility:visible; pointer-events:auto; z-index:2; transition:opacity .5s ease, visibility 0s}
+.slide h1,.slide h2,.slide h3,.slide p,.slide figure,.slide ul,.slide ol{margin:0}
+.slide img{display:block}
+.slide a{text-decoration:none}
+
+/* ---------- 공통 요소 ---------- */
+.pad{
+  padding:var(--pad-t) var(--pad-x) var(--pad-b);
+  height:100%;
+  display:flex; flex-direction:column; justify-content:center;
+  min-height:0;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-size:var(--fs-eyebrow); font-weight:800; letter-spacing:.16em;
+  color:var(--coral); line-height:1.2;
+}
+.eyebrow::before{content:""; width:.62em; height:.62em; border-radius:50%; background:var(--amber); flex:0 0 auto}
+.eyebrow--light{color:var(--amber)}
+.s-head{margin-bottom:.9em}
+.s-title{
+  font-family:var(--font-serif); font-weight:700;
+  font-size:var(--fs-h2); line-height:1.18; letter-spacing:-.03em;
+  color:var(--leaf); margin-top:.32em !important;
+}
+.s-lead{font-size:var(--fs-lead); font-weight:500; line-height:1.55; margin-top:.5em !important; color:var(--ink); max-width:32em}
+.pill{
+  display:inline-flex; align-items:center; gap:.45em;
+  padding:.42em .95em; border-radius:999px;
+  font-size:var(--fs-small); font-weight:800; letter-spacing:.01em; line-height:1.3;
+  background:var(--coral); color:#fff; white-space:nowrap;
+}
+.pill--soft{background:var(--leaf-soft); color:var(--leaf)}
+.note-pill{
+  align-self:flex-start; margin-top:auto !important;
+  display:inline-flex; align-items:center; gap:.5em;
+  font-size:var(--fs-small); font-weight:800; color:var(--leaf);
+  background:var(--leaf-soft); border:1px solid rgba(28,56,43,.16);
+  border-radius:999px; padding:.5em 1.1em;
+}
+
+/* ---------- 분할 레이아웃 ---------- */
+.split{display:grid; grid-template-columns:var(--split-cols, 58% 42%); height:100%}
+.split__text{padding-right:2.4cqw}
+.split__photo{
+  position:relative; overflow:hidden; background:#12211a;
+  border-left:var(--bw) solid var(--amber);
+}
+.split__photo > img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:var(--pos, center);
+}
+.split__photo::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:30%;
+  background:linear-gradient(to top, rgba(12,20,16,.82), rgba(12,20,16,0));
+  pointer-events:none;
+}
+.split__photo figcaption{
+  position:absolute; z-index:2;
+  left:var(--cap-x); right:var(--cap-x); bottom:var(--cap-y);
+  color:#fff; font-size:var(--fs-small); font-weight:600; line-height:1.45;
+  text-shadow:0 1px 12px rgba(0,0,0,.55);
+}
+
+/* ============================================================
+   슬라이드 1 · 표지
+   ============================================================ */
+.cover{display:grid; grid-template-columns:57% 43%; height:100%}
+.cover__text{
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:var(--pad-t) 3cqw var(--pad-b) var(--pad-x);
+}
+.brand{
+  position:absolute; left:var(--pad-x); top:var(--pad-t);
+  display:flex; align-items:center; gap:.7em;
+}
+.brand__mark{
+  width:2.5cqw; height:2.5cqw; border-radius:50%;
+  background:var(--leaf); color:var(--cream);
+  display:grid; place-items:center; flex:0 0 auto;
+}
+.brand__mark svg{width:62%; height:62%}
+.brand__name{font-size:var(--fs-small); font-weight:800; letter-spacing:.06em; color:var(--leaf)}
+.brand__name em{font-style:normal; color:var(--coral); margin-left:.35em}
+.cover__title{
+  font-family:var(--font-serif); font-weight:700;
+  font-size:var(--fs-h1); line-height:1.1; letter-spacing:-.04em;
+  color:var(--leaf); margin-top:.3em !important;
+}
+.cover__tag{
+  font-size:var(--fs-lead); line-height:1.62; font-weight:500; color:var(--ink);
+  margin-top:1.05em !important;
+}
+.cover__tag strong{color:var(--coral-deep); font-weight:800}
+.cover__meta{display:flex; flex-direction:column; align-items:flex-start; gap:.9em; margin-top:1.5em}
+.cover__addr{font-size:var(--fs-small); color:var(--muted); font-weight:600; letter-spacing:.01em}
+.cover__hint{
+  position:absolute; left:var(--pad-x); bottom:2.6cqh;
+  font-size:.8cqw; color:var(--muted); opacity:.85; letter-spacing:.02em;
+}
+.cover__photo{position:relative; overflow:hidden; margin:0; background:#12211a; border-left:var(--bw) solid var(--amber)}
+.cover__photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%}
+.cover__photo::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:34%;
+  background:linear-gradient(to top, rgba(12,20,16,.86), rgba(12,20,16,0));
+  pointer-events:none;
+}
+.cover__photo figcaption{
+  position:absolute; z-index:2; left:var(--cap-x); right:var(--cap-x); bottom:var(--cap-y);
+  color:#fff; font-size:var(--fs-small); font-weight:600; line-height:1.45;
+  text-shadow:0 1px 12px rgba(0,0,0,.55);
+}
+
+/* ============================================================
+   슬라이드 2 · 농장 한눈에 보기
+   ============================================================ */
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin-top:.4em}
+.stat{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.5cqh 1.35cqw; box-shadow:0 1.4cqh 3.2cqh -2.4cqh rgba(30,45,35,.28);
+}
+.stat__k{display:block; font-size:var(--fs-small); font-weight:800; letter-spacing:.1em; color:var(--coral)}
+.stat__v{
+  display:block; font-family:var(--font-serif); font-weight:700;
+  font-size:var(--fs-big); line-height:1.16; letter-spacing:-.025em; color:var(--leaf);
+  margin-top:.12em;
+}
+.stat__s{display:block; font-size:var(--fs-body); font-weight:500; margin-top:.12em; color:var(--ink)}
+.terrain{
+  margin-top:var(--gap);
+  background:var(--leaf); color:#F6F1E3; border-radius:var(--r);
+  padding:1.5cqh 1.5cqw;
+}
+.terrain__title{font-size:var(--fs-small); font-weight:800; letter-spacing:.1em; color:var(--amber)}
+.terrain__rows{display:grid; grid-template-columns:1fr 1fr; gap:1.4cqw; margin-top:.55em}
+.terrain__item{display:flex; flex-direction:column; line-height:1.4}
+.terrain__dir{font-size:var(--fs-small); font-weight:800; color:var(--amber)}
+.terrain__item strong{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; margin-top:.1em}
+.terrain__item span:last-child{font-size:var(--fs-body); opacity:.92; margin-top:.1em}
+
+/* ============================================================
+   슬라이드 3 · 맛있는 이유
+   ============================================================ */
+.reasons{list-style:none; padding:0; display:flex; flex-direction:column; gap:1.6cqh; margin-top:.3em}
+.reason{display:flex; gap:1.1cqw; align-items:flex-start}
+.reason__n{
+  flex:0 0 auto; width:2.6cqw; padding-top:.28em;
+  font-family:var(--font-serif); font-size:1.5cqw; font-weight:700; line-height:1;
+  color:var(--coral); border-top:.16cqw solid var(--coral);
+}
+.reason h3{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; line-height:1.3; color:var(--leaf)}
+.reason p{font-size:var(--fs-body); line-height:1.55; margin-top:.32em; color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:.45em; margin-top:.5em}
+.chip{
+  font-size:var(--fs-small); font-weight:700; color:var(--leaf);
+  background:var(--paper); border:1px solid var(--line); border-radius:999px;
+  padding:.28em .85em; line-height:1.4;
+}
+.collage{
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1.34fr 1fr;
+  gap:.7cqw; padding:.85cqw; height:100%;
+}
+.collage figure{position:relative; overflow:hidden; border-radius:var(--r); background:#12211a}
+.collage__main{grid-column:1 / -1}
+.collage img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--pos, center)}
+.collage .tag{
+  position:absolute; z-index:2; left:.9cqw; bottom:.9cqw;
+  background:rgba(16,26,20,.78); color:#fff; font-size:var(--fs-small); font-weight:700;
+  padding:.32em .8em; border-radius:999px; line-height:1.4;
+}
+
+/* ============================================================
+   슬라이드 4 · 사계절 재배력
+   ============================================================ */
+.seasons{display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin-top:.3em}
+.season{
+  position:relative; overflow:hidden;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.4cqh 1.2cqw 1.4cqh 1.6cqw;
+  box-shadow:0 1.4cqh 3.2cqh -2.6cqh rgba(30,45,35,.22);
+}
+.season::before{content:""; position:absolute; left:0; top:0; bottom:0; width:.5cqw; background:var(--season-c, var(--amber))}
+.season__top{display:flex; align-items:baseline; gap:.55em}
+.season__tag{font-family:var(--font-serif); font-size:1.95cqw; font-weight:700; line-height:1; color:var(--season-d, var(--leaf))}
+.season__months{font-size:var(--fs-small); font-weight:800; letter-spacing:.04em; color:var(--muted)}
+.season h3{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; line-height:1.3; color:var(--leaf); margin-top:.35em}
+.season p{font-size:var(--fs-body); line-height:1.5; margin-top:.28em}
+.season--winter{--season-c:#4F7FA3; --season-d:#2E5B7C}
+.season--spring{--season-c:#6BA267; --season-d:#3B6B39}
+.season--summer{--season-c:var(--amber); --season-d:var(--coral)}
+.season--autumn{--season-c:#B5663E; --season-d:#8A4524}
+
+/* ============================================================
+   슬라이드 5 · 선물 포장 & 가격
+   ============================================================ */
+.split--price{--split-cols:41% 59%}
+.photo-stack::after{
+  height:46%;
+  background:linear-gradient(to bottom, rgba(12,20,16,.80), rgba(12,20,16,.35) 42%, rgba(12,20,16,0) 100%);
+  top:0; bottom:auto;
+}
+.photo-stack figcaption{top:var(--cap-y); bottom:auto}
+.split__photo .photo-stack__mini{
+  position:absolute; z-index:2; width:12.6cqw; aspect-ratio:4 / 5; height:auto;
+  object-fit:cover; object-position:center 50%;
+  border:.3cqw solid #FFFBF4; border-radius:.8cqw;
+  box-shadow:0 1.2cqh 3cqw rgba(0,0,0,.4);
+}
+.photo-stack__mini--a{left:1.5cqw; bottom:3.4cqh; transform:rotate(-3.5deg)}
+.photo-stack__mini--b{left:12.9cqw; bottom:4.8cqh; transform:rotate(2.5deg)}
+.price-head{display:flex; flex-wrap:wrap; align-items:center; gap:.6em 1em; margin-bottom:.2em}
+.price-cards{display:grid; grid-template-columns:1.5fr 1fr; gap:var(--gap); align-items:stretch; margin-top:.9cqh}
+.price-card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.6cqh 1.35cqw; box-shadow:0 1.4cqh 3.2cqh -2.4cqh rgba(30,45,35,.26);
+  display:flex; flex-direction:column;
+}
+.price-card__head{display:flex; align-items:baseline; justify-content:space-between; gap:.6em; padding-bottom:.55em; border-bottom:1px solid var(--line)}
+.price-card__head h3{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; color:var(--leaf); line-height:1.25}
+.price-card__base{font-size:var(--fs-small); font-weight:800; color:var(--coral); white-space:nowrap}
+.price-list{list-style:none; padding:0; margin:.35em 0 0; display:flex; flex-direction:column}
+.price-list li{
+  display:flex; align-items:baseline; justify-content:space-between; gap:1em;
+  padding:.4em .5em; border-radius:.65cqw;
+  font-size:var(--fs-body);
+}
+.price-list li + li{margin-top:.12em}
+.price-list li.is-base{background:var(--cream-2); font-weight:800; color:var(--leaf)}
+.price-list__opt{display:inline-flex; align-items:baseline; gap:.45em; white-space:nowrap}
+.price-list__opt b{font-weight:800; font-size:1.06em}
+.price-list__opt small{font-size:.86em; color:var(--muted); font-weight:600}
+.price-list li.is-base small{color:var(--leaf); opacity:.75}
+.tag-base{font-size:.7em; font-weight:800; color:#fff; background:var(--coral); border-radius:999px; padding:.12em .6em; letter-spacing:.02em}
+.price-list__won{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; letter-spacing:-.01em}
+.price-list__won small{font-size:.78em; font-weight:600; margin-left:.15em}
+.price-list li.is-base .price-list__won{color:var(--coral-deep); font-weight:800}
+.price-card--single{justify-content:flex-start}
+.price-card__big{
+  font-family:var(--font-serif); font-weight:700; color:var(--leaf);
+  font-size:2.5cqw; line-height:1.15; letter-spacing:-.02em; margin-top:.5em;
+}
+.price-card__big small{font-family:var(--font-sans); font-size:.42em; font-weight:700; margin-left:.25em; color:var(--leaf)}
+.price-card__note{font-size:var(--fs-small); color:var(--muted); font-weight:600; margin-top:.6em; line-height:1.5}
+.price-foot{font-size:var(--fs-small); color:var(--muted); font-weight:600; margin-top:.9cqh}
+
+/* ============================================================
+   슬라이드 6 · 2027 가공품
+   ============================================================ */
+.split--product{--split-cols:56% 44%}
+.products{display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin-top:.5em}
+.product{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.6cqh 1.3cqw; box-shadow:0 1.4cqh 3.2cqh -2.4cqh rgba(30,45,35,.24);
+  display:flex; flex-direction:column; gap:.4em;
+}
+.product__badge{
+  align-self:flex-start; font-size:var(--fs-small); font-weight:800; letter-spacing:.02em;
+  color:var(--leaf); background:var(--leaf-soft); border-radius:999px; padding:.3em .8em; line-height:1.4;
+}
+.product h3{font-family:var(--font-serif); font-size:var(--fs-h3); font-weight:700; color:var(--leaf); margin-top:.15em; line-height:1.25}
+.product p{font-size:var(--fs-body); line-height:1.5}
+.product__soon{
+  margin-top:auto; padding-top:.5em; font-size:var(--fs-small); font-weight:800; color:var(--coral);
+  letter-spacing:.02em;
+}
+.line-note{
+  margin-top:1.3cqh !important; font-family:var(--font-serif); font-weight:600;
+  font-size:var(--fs-lead); color:var(--leaf); line-height:1.45;
+}
+.frame-dark{
+  margin:0; padding:1.8cqh 1.2cqw;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border-left:var(--bw) solid var(--amber);
+  background:linear-gradient(180deg, rgba(242,165,65,.10), rgba(28,56,43,.06));
+}
+.frame-dark__card{
+  position:relative; height:100%; max-height:100%; aspect-ratio:901 / 1600; max-width:100%;
+  border-radius:var(--r); overflow:hidden; background:#1d1f22;
+  box-shadow:0 3cqh 6cqh -2.6cqh rgba(10,15,12,.7);
+}
+.frame-dark__card img{width:100%; height:100%; object-fit:cover; object-position:center}
+.frame-dark__caption{
+  position:absolute; left:0; right:0; bottom:0; padding:3.2cqh 1cqw 1.3cqh;
+  background:linear-gradient(to top, rgba(10,10,12,.94), rgba(10,10,12,0));
+  color:#fff; font-size:var(--fs-small); font-weight:600; line-height:1.45; text-align:center;
+}
+
+/* ============================================================
+   슬라이드 7 · 온라인 채널
+   ============================================================ */
+.channels{justify-content:center}
+.qr-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:var(--gap); margin-top:.4em}
+.qr-card{
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:.55em;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.5cqh 1cqw 1.5cqh;
+  box-shadow:0 1.4cqh 3.2cqh -2.4cqh rgba(30,45,35,.26);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.qr-card:hover,.qr-card:focus-visible{border-color:var(--amber); transform:translateY(-2px)}
+.qr-card img{width:12.6cqw; height:12.6cqw; display:block}
+.qr-card__k{font-size:var(--fs-small); font-weight:800; color:var(--coral); letter-spacing:.05em}
+.qr-card__t{font-family:var(--font-serif); font-size:1.42cqw; font-weight:700; color:var(--leaf); line-height:1.3}
+.qr-card__u{font-size:var(--fs-small); color:var(--muted); font-weight:600; word-break:break-all}
+.link-row{display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--gap); margin-top:var(--gap)}
+.link-card{
+  display:flex; align-items:center; gap:.9cqw;
+  background:var(--leaf); color:#F6F1E3; border-radius:var(--r);
+  padding:1.1cqh 1.1cqw;
+  transition:background .2s ease;
+}
+.link-card:hover,.link-card:focus-visible{background:var(--leaf-2)}
+.link-card img{width:4.4cqw; height:4.4cqw; background:#fff; border-radius:.5cqw; padding:.28cqw; flex:0 0 auto}
+.link-card__body{display:flex; flex-direction:column; min-width:0; line-height:1.35}
+.link-card__body strong{font-size:1.12cqw; font-weight:800}
+.link-card__body small{font-size:var(--fs-small); opacity:.82; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.link-card__arrow{margin-left:auto; font-size:1.2cqw; opacity:.8}
+
+/* ============================================================
+   슬라이드 8 · 오시는 길 & 감사합니다
+   ============================================================ */
+.split--finale{--split-cols:56% 44%}
+.visit{list-style:none; padding:0; margin:.6em 0 0; display:flex; flex-direction:column; gap:1.1cqh}
+.visit li{display:flex; align-items:baseline; gap:1.1em}
+.visit__k{
+  flex:0 0 3.6em; font-size:var(--fs-small); font-weight:800; letter-spacing:.12em; color:var(--coral);
+}
+.visit__v{font-family:var(--font-serif); font-size:1.62cqw; font-weight:700; color:var(--leaf); line-height:1.38}
+.visit__v a{text-decoration:underline; text-decoration-color:rgba(224,107,46,.55); text-underline-offset:.18em}
+.visit__v small{font-family:var(--font-sans); font-size:.62em; font-weight:600; color:var(--muted); margin-left:.4em}
+.visit__qr{
+  display:flex; align-items:center; gap:1.2cqw; margin-top:1.4cqh;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.2cqh 1.2cqw; align-self:flex-start;
+  box-shadow:0 1.4cqh 3.2cqh -2.4cqh rgba(30,45,35,.24);
+}
+.visit__qr img{width:7.4cqw; height:7.4cqw; flex:0 0 auto}
+.visit__qr strong{display:block; font-size:1.12cqw; font-weight:800; color:var(--leaf); line-height:1.35}
+.visit__qr span{display:block; font-size:var(--fs-small); color:var(--muted); font-weight:600; margin-top:.2em}
+.note-pill--sm{margin-top:1.3cqh !important; align-self:flex-start}
+.finale-panel{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(242,165,65,.30), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(242,165,65,.12), transparent 70%),
+    var(--leaf);
+  color:#FFF9EC;
+  border-left:var(--bw) solid var(--amber);
+  padding:var(--pad-t) 3.2cqw var(--pad-b);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+}
+.finale-panel__mark{
+  width:3.4cqw; height:3.4cqw; border-radius:50%;
+  background:rgba(255,251,244,.12); color:var(--amber);
+  display:grid; place-items:center; margin-bottom:1.6cqh;
+}
+.finale-panel__mark svg{width:62%; height:62%}
+.finale-panel__big{
+  font-family:var(--font-serif); font-weight:900; letter-spacing:-.02em;
+  font-size:4.4cqw; line-height:1.15; margin-top:.35em !important; color:#FFF9EC;
+}
+.finale-panel__sub{font-size:var(--fs-lead); line-height:1.6; font-weight:500; margin-top:.7em !important; color:#FFF3DA}
+.finale-panel__small{font-size:var(--fs-small); opacity:.72; margin-top:2.4cqh !important; font-weight:600; letter-spacing:.02em}
+
+/* ============================================================
+   상단 진행바 · 하단 툴바
+   ============================================================ */
+.progress{
+  position:fixed; top:0; left:0; right:0; height:16px; z-index:60;
+  display:flex; gap:3px;
+}
+.progress .seg{
+  flex:1; border:0; padding:0; margin:0; background:transparent; cursor:pointer; position:relative;
+}
+.progress .seg::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:5px;
+  background:rgba(28,56,43,.16); border-radius:0 0 4px 4px; transition:background .3s ease;
+}
+.progress .seg:hover::before{background:rgba(28,56,43,.32)}
+.progress .seg.is-on::before{background:linear-gradient(90deg, var(--amber), var(--coral))}
+
+.toolbar{
+  position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom));
+  transform:translateX(-50%); z-index:70;
+  display:flex; align-items:center; gap:4px;
+  padding:6px 8px;
+  background:rgba(255,251,244,.93);
+  border:1px solid rgba(28,56,43,.14);
+  border-radius:999px;
+  box-shadow:0 12px 34px -14px rgba(18,28,22,.55);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  transition:opacity .35s ease;
+  max-width:calc(100vw - 16px);
+}
+.toolbar.is-idle{opacity:.55}
+.toolbar.is-idle:hover,.toolbar.is-idle:focus-within{opacity:1}
+.tb{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  height:40px; min-width:40px; padding:0 8px;
+  border:0; border-radius:999px; background:transparent; cursor:pointer;
+  color:var(--leaf); font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  transition:background .18s ease, color .18s ease;
+}
+.tb:hover{background:rgba(28,56,43,.08)}
+.tb:focus-visible{outline:2px solid var(--coral); outline-offset:1px}
+.tb svg{width:18px; height:18px; flex:0 0 auto}
+.tb--next{background:var(--leaf); color:#FFF9EC}
+.tb--next:hover{background:var(--leaf-2)}
+.tb-div{width:1px; height:20px; background:rgba(28,56,43,.16); margin:0 3px}
+.tb-counter{
+  font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.02em;
+  color:var(--leaf); padding:0 6px; min-width:66px; text-align:center; white-space:nowrap;
+}
+.dots{display:flex; align-items:center; gap:5px; padding:0 4px}
+.dot{
+  width:8px; height:8px; padding:0; border:0; border-radius:999px;
+  background:rgba(28,56,43,.22); cursor:pointer; transition:width .25s ease, background .25s ease;
+}
+.dot:hover{background:rgba(28,56,43,.42)}
+.dot.is-on{width:22px; background:var(--coral)}
+
+/* ============================================================
+   목차 오버레이
+   ============================================================ */
+.overview{
+  position:fixed; inset:0; z-index:90;
+  display:grid; place-items:center; padding:20px;
+  background:rgba(14,24,18,.78);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  opacity:0; transition:opacity .22s ease;
+}
+.overview.is-open{opacity:1}
+.overview__panel{
+  width:min(1160px, 95vw); max-height:92vh; overflow:auto;
+  background:var(--cream); border-radius:24px; padding:20px 20px 22px;
+  box-shadow:0 34px 90px -30px rgba(0,0,0,.75);
+  font-family:var(--font-sans);
+}
+.overview__head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+.overview__head h2{font-family:var(--font-serif); font-size:22px; color:var(--leaf); margin:0; letter-spacing:-.02em}
+.overview__head p{margin:2px 0 0; font-size:12.5px; color:var(--muted); font-weight:600}
+.overview__close{
+  height:38px; padding:0 16px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; color:var(--leaf); font-weight:800; font-size:13px; cursor:pointer;
+}
+.overview__close:hover{border-color:var(--amber)}
+.ov-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:12px}
+.ov-card{
+  display:flex; flex-direction:column; gap:9px; text-align:left;
+  padding:9px; border-radius:16px; border:1.5px solid var(--line); background:#fff;
+  cursor:pointer; color:var(--ink); transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.ov-card:hover{border-color:var(--amber); transform:translateY(-2px)}
+.ov-card.is-cur{border-color:var(--coral); box-shadow:0 0 0 3px rgba(224,107,46,.22)}
+.ov-card:focus-visible{outline:2px solid var(--coral); outline-offset:1px}
+.ov-card__thumb{
+  display:block; aspect-ratio:16 / 9; border-radius:10px;
+  background-size:cover; background-position:center; background-color:var(--leaf-soft);
+}
+.ov-card__thumb--plain{
+  display:grid; place-items:center;
+  font-family:var(--font-serif); font-size:34px; font-weight:700; color:var(--leaf);
+  background:linear-gradient(135deg, var(--cream-2), var(--leaf-soft));
+}
+.ov-card__meta{display:flex; flex-direction:column; gap:2px; padding:0 2px 2px}
+.ov-card__n{font-size:11px; font-weight:800; color:var(--coral); letter-spacing:.1em}
+.ov-card strong{font-family:var(--font-serif); font-size:15px; color:var(--leaf); line-height:1.3; letter-spacing:-.02em}
+.ov-card__d{font-size:11.5px; color:var(--muted); line-height:1.45; font-weight:500}
+
+.noscript{
+  position:fixed; inset:0; display:grid; place-items:center; margin:0;
+  background:var(--cream); color:var(--leaf); font-weight:700; z-index:100;
+}
+
+/* ============================================================
+   모바일 (세로 화면 · 좁은 화면) — 슬라이드가 세로 스크롤 카드로 변신
+   ============================================================ */
+html.mobile body{overflow:hidden}
+html.mobile .stage{overflow:hidden}
+html.mobile .slide{
+  position:absolute; inset:0; margin:0;
+  width:100%; height:100%;
+  overflow-y:auto; overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  --fs-h1:clamp(31px, 9.4vw, 44px);
+  --fs-h2:clamp(24px, 7.2vw, 34px);
+  --fs-h3:17px;
+  --fs-big:26px;
+  --fs-lead:15.5px;
+  --fs-body:14px;
+  --fs-small:12px;
+  --fs-eyebrow:11px;
+  --pad-x:18px; --pad-t:22px; --pad-b:96px;
+  --gap:10px; --r:14px; --bw:0px; --cap-x:12px; --cap-y:12px;
+}
+html.mobile .pad{height:auto; min-height:100%; padding:var(--pad-t) var(--pad-x) var(--pad-b); justify-content:flex-start}
+html.mobile .split{grid-template-columns:1fr; height:auto}
+html.mobile .split__text{padding-right:var(--pad-x); padding-bottom:0}
+html.mobile .split__photo{height:78vw; max-height:440px; border-left:0; border-top:4px solid var(--amber)}
+html.mobile .split__photo figcaption{font-size:12px}
+html.mobile .s-head{margin-bottom:.7em}
+html.mobile .s-lead{font-size:15.5px}
+
+html.mobile .cover{grid-template-columns:1fr; height:auto; min-height:100%}
+html.mobile .cover__photo{order:-1; height:92vw; max-height:480px; border-left:0; border-bottom:4px solid var(--amber)}
+html.mobile .cover__text{padding:26px 18px 96px; justify-content:flex-start}
+html.mobile .brand{position:static; margin-bottom:22px}
+html.mobile .brand__mark{width:34px; height:34px}
+html.mobile .brand__name{font-size:12px}
+html.mobile .cover__title{font-size:var(--fs-h1)}
+html.mobile .cover__tag{font-size:15.5px; margin-top:1em !important}
+html.mobile .cover__meta{margin-top:1.3em}
+html.mobile .pill{font-size:12px; white-space:normal; border-radius:14px}
+html.mobile .cover__hint{display:none}
+
+html.mobile .stats{gap:8px}
+html.mobile .stat{padding:12px 12px; border-radius:12px}
+html.mobile .stat__k{font-size:11px}
+html.mobile .stat__v{font-size:24px}
+html.mobile .stat__s{font-size:12.5px}
+html.mobile .terrain{padding:14px; border-radius:12px}
+html.mobile .terrain__rows{grid-template-columns:1fr 1fr; gap:10px}
+html.mobile .terrain__title{font-size:11px}
+html.mobile .terrain__dir{font-size:11px}
+html.mobile .terrain__item strong{font-size:15px}
+html.mobile .terrain__item span:last-child{font-size:12.5px}
+
+html.mobile .reasons{gap:14px}
+html.mobile .reason{gap:10px}
+html.mobile .reason__n{width:30px; font-size:17px; border-top-width:2px; padding-top:4px}
+html.mobile .chip{font-size:12px}
+html.mobile .collage{height:auto; padding:0; gap:8px; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; margin-top:16px}
+html.mobile .collage__main{aspect-ratio:16 / 11; grid-column:1 / -1}
+html.mobile .collage figure{aspect-ratio:4 / 5}
+html.mobile .collage .tag{left:8px; bottom:8px; font-size:11px}
+
+html.mobile .seasons{gap:8px}
+html.mobile .season{padding:12px 12px 12px 16px; border-radius:12px}
+html.mobile .season::before{width:5px}
+html.mobile .season__tag{font-size:20px}
+html.mobile .season__months{font-size:11px}
+html.mobile .season h3{font-size:15px}
+html.mobile .season p{font-size:12.5px}
+html.mobile .note-pill{margin-top:16px !important; font-size:12px; white-space:normal; border-radius:14px}
+
+html.mobile .split--price{--split-cols:1fr}
+html.mobile .photo-stack{height:118vw !important; max-height:none !important; border-top:0 !important; order:-1; border-bottom:4px solid var(--amber)}
+html.mobile .split--price .split__text{padding-top:20px}
+html.mobile .split__photo .photo-stack__mini{width:31vw; aspect-ratio:4 / 5; border-width:3px; border-radius:10px}
+html.mobile .photo-stack__mini--a{left:12px; bottom:14px}
+html.mobile .photo-stack__mini--b{left:calc(31vw + 22px); bottom:20px}
+html.mobile .price-head{gap:8px}
+html.mobile .price-cards{grid-template-columns:1fr; gap:10px}
+html.mobile .price-card{padding:14px 14px; border-radius:12px}
+html.mobile .price-card__head h3{font-size:16px}
+html.mobile .price-list li{font-size:14px; padding:8px 8px}
+html.mobile .price-card__big{font-size:30px}
+html.mobile .price-foot{font-size:12px}
+
+html.mobile .split--product{--split-cols:1fr}
+html.mobile .frame-dark{border-left:0; border-top:4px solid var(--amber); padding:16px; order:-1}
+html.mobile .frame-dark__card{height:auto; width:78vw; max-width:340px; aspect-ratio:901 / 1600; max-height:none}
+html.mobile .frame-dark__caption{font-size:11px; padding:30px 8px 10px}
+html.mobile .products{grid-template-columns:1fr; gap:10px}
+html.mobile .product{padding:14px; border-radius:12px}
+html.mobile .product h3{font-size:17px}
+html.mobile .product p{font-size:13px}
+html.mobile .line-note{font-size:15px}
+
+html.mobile .qr-grid{grid-template-columns:1fr 1fr; gap:10px}
+html.mobile .qr-card{padding:14px 10px; border-radius:14px; gap:6px}
+html.mobile .qr-card img{width:120px; height:120px}
+html.mobile .qr-card__k{font-size:11px}
+html.mobile .qr-card__t{font-size:15px}
+html.mobile .qr-card__u{font-size:11px}
+html.mobile .link-row{grid-template-columns:1fr; gap:8px}
+html.mobile .link-card{padding:10px 12px; border-radius:12px; gap:12px}
+html.mobile .link-card img{width:44px; height:44px; padding:3px}
+html.mobile .link-card__body strong{font-size:14px}
+html.mobile .link-card__body small{font-size:11.5px}
+html.mobile .link-card__arrow{font-size:15px}
+
+html.mobile .split--finale{--split-cols:1fr}
+html.mobile .visit li{gap:12px; align-items:flex-start}
+html.mobile .visit__k{flex:0 0 46px; font-size:11px; padding-top:3px}
+html.mobile .visit__v{font-size:18px}
+html.mobile .visit__qr{margin-top:14px; padding:12px; gap:12px; align-self:stretch}
+html.mobile .visit__qr img{width:84px; height:84px}
+html.mobile .visit__qr strong{font-size:14px}
+html.mobile .visit__qr span{font-size:11.5px}
+html.mobile .finale-panel{border-left:0; border-top:4px solid var(--amber); padding:34px 20px 110px}
+html.mobile .finale-panel__mark{width:46px; height:46px; margin-bottom:14px}
+html.mobile .finale-panel__big{font-size:40px}
+html.mobile .finale-panel__sub{font-size:16px}
+html.mobile .finale-panel__small{font-size:11.5px; margin-top:20px !important}
+
+html.mobile .progress{height:12px}
+html.mobile .progress .seg::before{height:3px}
+html.mobile .toolbar{bottom:calc(10px + env(safe-area-inset-bottom)); padding:5px 6px; gap:2px}
+html.mobile .tb{height:38px; min-width:38px}
+html.mobile .tb-counter{font-size:13px; min-width:56px; padding:0 2px}
+html.mobile .dots{display:none}
+html.mobile .tb-label{display:none}
+html.mobile .ov-grid{grid-template-columns:1fr 1fr; gap:10px}
+html.mobile .overview{padding:10px}
+html.mobile .overview__panel{padding:14px 14px 16px; border-radius:18px}
+html.mobile .ov-card strong{font-size:13.5px}
+html.mobile .ov-card__d{font-size:11px}
+
+@media (max-width:520px){
+  .toolbar .dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage" aria-label="해남 서홍 애플망고농장 소개">
+
+  <!-- ===================== 01 표지 ===================== -->
+  <section class="slide slide--cover is-active" data-title="표지" data-desc="해남 서홍 애플망고농장 · 달마산과 땅끝 바다가 키운 완숙 애플망고" data-thumb="assets/farm/cover-mango.jpg" aria-label="표지">
+    <div class="cover">
+      <div class="cover__text">
+        <p class="brand">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 9-5.5 15-16 16 0-10 5.5-15.5 16-16z"/><path d="M4.5 19.5C8 15 11.5 12.5 15.5 10.5"/></svg></span>
+          <span class="brand__name">바른해농장 <em>서홍애플망고</em></span>
+        </p>
+        <p class="eyebrow">해남 땅끝 · 달마산 아래 800평</p>
+        <h1 class="cover__title">해남 서홍<br>애플망고농장</h1>
+        <p class="cover__tag">달마산이 막아 주는 찬 북서풍,<br>남해 바다가 데워 주는 땅끝의 햇살.<br><strong>나무 위에서 완숙으로 익은 애플망고</strong>를 보냅니다.</p>
+        <div class="cover__meta">
+          <span class="pill">2026년 생과 판매 마감 · 2027년 여름 재오픈</span>
+          <p class="cover__addr">전남 해남군 북평면 땅끝해안로 3727-25 · 대표 박용문</p>
+        </div>
+        <p class="cover__hint">← → 키 · 화면 넘김으로 이동 &nbsp;|&nbsp; F 전체화면 &nbsp;|&nbsp; O 목차</p>
+      </div>
+      <figure class="cover__photo">
+        <img src="assets/farm/cover-mango.jpg" alt="나무 위에서 완숙으로 익어 가는 서홍애플망고" width="901" height="1600" fetchpriority="high">
+        <figcaption>800평 4연동 하우스 · 나무 위에서 완숙으로 익어 가는 애플망고</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 02 농장 한눈에 보기 ===================== -->
+  <section class="slide slide--split" data-title="농장 한눈에 보기" data-desc="800평 4연동 하우스 · 2023년 정식 · 달마산과 남해 바다의 땅끝 지형" data-thumb="assets/farm/house-inside.jpg" aria-label="농장 한눈에 보기">
+    <div class="split">
+      <div class="split__text pad">
+        <header class="s-head">
+          <p class="eyebrow">농장 소개</p>
+          <h2 class="s-title">농장 한눈에 보기</h2>
+          <p class="s-lead">해남 땅끝 북평면, 800평 4연동 하우스에서 애플망고를 키웁니다.</p>
+        </header>
+        <div class="stats">
+          <div class="stat"><span class="stat__k">재배 규모</span><strong class="stat__v">800평</strong><span class="stat__s">4연동 하우스</span></div>
+          <div class="stat"><span class="stat__k">정식</span><strong class="stat__v">2023년</strong><span class="stat__s">2027년 5년차 성목 진입</span></div>
+          <div class="stat"><span class="stat__k">겨울 관리</span><strong class="stat__v">10월 중순</strong><span class="stat__s">저온 관리 시작</span></div>
+          <div class="stat"><span class="stat__k">수확 시기</span><strong class="stat__v">여름 6~7월</strong><span class="stat__s">2026년은 7월 초~9월 초</span></div>
+        </div>
+        <div class="terrain">
+          <p class="terrain__title">땅끝의 지형이 만든 따뜻한 하우스</p>
+          <div class="terrain__rows">
+            <div class="terrain__item">
+              <span class="terrain__dir">↖ 서북쪽 · 달마산</span>
+              <strong>찬 북서풍을 막아 주는 산</strong>
+              <span>산이 불어오는 찬 바람을 먼저 맞아 줍니다.</span>
+            </div>
+            <div class="terrain__item">
+              <span class="terrain__dir">↘ 동남쪽 · 남해 바다</span>
+              <strong>열려 있는 남해 바다</strong>
+              <span>바다 쪽으로 열린 따뜻한 땅끝 지형입니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figure class="split__photo" style="--pos:center 52%">
+        <img src="assets/farm/house-inside.jpg" alt="800평 4연동 하우스 안, 나무마다 열매를 단 애플망고" width="901" height="1600">
+        <figcaption>800평 4연동 하우스 안의 애플망고</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 03 맛있는 이유 ===================== -->
+  <section class="slide slide--split" data-title="맛있는 이유" data-desc="나무 위 그물망 완숙 수확 · 여섯 가지 품종 · 땅끝의 기후" data-thumb="assets/farm/tree-net.jpg" aria-label="서홍애플망고가 맛있는 이유">
+    <div class="split">
+      <div class="split__text pad">
+        <header class="s-head">
+          <p class="eyebrow">맛의 비밀</p>
+          <h2 class="s-title">서홍애플망고가 맛있는 이유</h2>
+        </header>
+        <ol class="reasons">
+          <li class="reason">
+            <span class="reason__n">01</span>
+            <div>
+              <h3>나무 위 그물망 완숙 수확</h3>
+              <p>한 알 한 알 그물망으로 보호하며, 나무 위에서 완숙으로 익힌 뒤 수확합니다.</p>
+            </div>
+          </li>
+          <li class="reason">
+            <span class="reason__n">02</span>
+            <div>
+              <h3>여섯 가지 다양한 품종</h3>
+              <p>품종마다 빛깔과 개성이 달라 골라 먹는 재미가 있습니다.</p>
+              <div class="chips">
+                <span class="chip">애플</span><span class="chip">옐로</span><span class="chip">그린</span><span class="chip">와인</span><span class="chip">R2E2</span><span class="chip">미니</span>
+              </div>
+            </div>
+          </li>
+          <li class="reason">
+            <span class="reason__n">03</span>
+            <div>
+              <h3>달마산과 땅끝 바다의 기후</h3>
+              <p>서북쪽 달마산이 찬 북서풍을 막아 주고, 동남쪽 남해 바다가 열린 따뜻한 땅끝에서 자랍니다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="collage">
+        <figure class="collage__main" style="--pos:center 66%">
+          <img src="assets/farm/tree-net.jpg" alt="나무 위에서 그물망을 씌운 채 완숙으로 익은 애플망고 두 알" width="901" height="1600">
+          <figcaption class="tag">나무 위 그물망 완숙</figcaption>
+        </figure>
+        <figure style="--pos:center 50%">
+          <img src="assets/farm/single-mango.jpg" alt="나무에 달린 붉은빛 애플망고 접사" width="901" height="1600">
+        </figure>
+        <figure style="--pos:center 52%">
+          <img src="assets/farm/tree-cluster.jpg" alt="열매를 가득 단 애플망고 나무" width="901" height="1600">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 사계절 재배력 ===================== -->
+  <section class="slide slide--split" data-title="사계절 정성 재배력" data-desc="겨울 저온 관리 → 봄 개화·수정 → 여름 완숙·수확 → 가을 준비" data-thumb="assets/farm/harvest-dusk.jpg" aria-label="사계절 정성 재배력">
+    <div class="split">
+      <div class="split__text pad">
+        <header class="s-head">
+          <p class="eyebrow">1년의 기록</p>
+          <h2 class="s-title">사계절 정성 재배력</h2>
+          <p class="s-lead">한 해의 수확은 겨울의 정성에서 시작됩니다.</p>
+        </header>
+        <div class="seasons">
+          <article class="season season--winter">
+            <div class="season__top"><span class="season__tag">겨울</span><span class="season__months">12월 – 2월</span></div>
+            <h3>저온 관리 · 겨울나기</h3>
+            <p>10월 중순부터 저온 관리를 시작해, 겨울철 정성으로 다음 해를 준비합니다.</p>
+          </article>
+          <article class="season season--spring">
+            <div class="season__top"><span class="season__tag">봄</span><span class="season__months">3월 – 5월</span></div>
+            <h3>개화 · 수정</h3>
+            <p>봄이 오면 꽃이 피고, 열매를 맺는 수정이 이뤄집니다.</p>
+          </article>
+          <article class="season season--summer">
+            <div class="season__top"><span class="season__tag">여름</span><span class="season__months">6월 – 8월</span></div>
+            <h3>나무 위 완숙 · 수확 · 출하</h3>
+            <p>보통 6~7월 수확, 2026년은 7월 초부터 9월 초까지 수확했습니다.</p>
+          </article>
+          <article class="season season--autumn">
+            <div class="season__top"><span class="season__tag">가을</span><span class="season__months">9월 – 11월</span></div>
+            <h3>다음 해 준비</h3>
+            <p>수확을 마치고 다음 해의 농사를 차분히 준비합니다.</p>
+          </article>
+        </div>
+        <p class="note-pill">2026년 생과 판매 마감 · 2027년 여름 다시 수확 예정</p>
+      </div>
+      <figure class="split__photo" style="--pos:center 58%">
+        <img src="assets/farm/harvest-dusk.jpg" alt="해 질 녘 농장 길, 출하를 기다리는 애플망고 상자" width="901" height="1600">
+        <figcaption>여름 수확 — 출하를 기다리는 애플망고 상자</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 05 선물 포장 & 가격 ===================== -->
+  <section class="slide slide--split split--price" data-title="2026년 선물 포장 &amp; 가격" data-desc="3kg·2kg 선물 상자와 2026년 기준 가격 (현재 시즌 마감)" data-thumb="assets/farm/box-six.jpg" aria-label="2026년 선물 포장과 가격 안내">
+    <div class="split split--price">
+      <div class="split__text pad">
+        <header class="s-head">
+          <p class="eyebrow">2026년 시즌 안내</p>
+          <h2 class="s-title">2026년 선물 포장 &amp; 가격 안내</h2>
+        </header>
+        <div class="price-head">
+          <span class="pill">2026년 기준 · 현재 시즌 마감 / 2027년 여름 재오픈</span>
+        </div>
+        <div class="price-cards">
+          <div class="price-card">
+            <div class="price-card__head"><h3>3kg 선물 상자</h3><span class="price-card__base">7과(430g) 기준 125,000원</span></div>
+            <ul class="price-list">
+              <li><span class="price-list__opt"><b>6과</b><small>500g</small></span><span class="price-list__won">145,000<small>원</small></span></li>
+              <li class="is-base"><span class="price-list__opt"><b>7과</b><small>430g</small><span class="tag-base">기본</span></span><span class="price-list__won">125,000<small>원</small></span></li>
+              <li><span class="price-list__opt"><b>8과</b><small>375g</small></span><span class="price-list__won">115,000<small>원</small></span></li>
+              <li><span class="price-list__opt"><b>9과</b><small>333g</small></span><span class="price-list__won">105,000<small>원</small></span></li>
+              <li><span class="price-list__opt"><b>10과</b><small>300g</small></span><span class="price-list__won">95,000<small>원</small></span></li>
+            </ul>
+          </div>
+          <div class="price-card price-card--single">
+            <div class="price-card__head"><h3>2kg 선물 상자</h3><span class="price-card__base">4과 기준</span></div>
+            <p class="price-card__big">96,000<small>원</small></p>
+            <p class="price-card__note">과 수(개수)를 골라<br>담아 보내는 선물 상자입니다.</p>
+          </div>
+        </div>
+        <p class="price-foot">2026년 시즌 기준 가격입니다 · 2027년 시즌 가격은 오픈할 때 다시 안내드립니다.</p>
+      </div>
+      <figure class="split__photo photo-stack" style="--pos:center 46%">
+        <img src="assets/farm/box-six.jpg" alt="흰 선물 상자에 담긴 애플망고 6과" width="901" height="1600">
+        <img class="photo-stack__mini photo-stack__mini--a" src="assets/farm/box-seven.jpg" alt="선물 상자에 담긴 애플망고 7과" width="901" height="1600">
+        <img class="photo-stack__mini photo-stack__mini--b" src="assets/farm/box-eight.jpg" alt="선물 상자에 담긴 애플망고 8과" width="901" height="1600">
+        <figcaption>실제 선물 상자 — 과 수(개수)를 골라 담습니다 · 6과 · 7과 · 8과</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 06 2027 가공품 ===================== -->
+  <section class="slide slide--split split--product" data-title="2027년 새로운 도전 · 가공품" data-desc="망고청 · 망고 젤리 스틱 상품화 준비 (2026년 12월 시제품 실습 완료)" data-thumb="assets/farm/cheong-prototype.jpg" aria-label="2027년 새로운 도전, 망고 가공품">
+    <div class="split split--product">
+      <div class="split__text pad">
+        <header class="s-head">
+          <p class="eyebrow">2027년 예고</p>
+          <h2 class="s-title">새로운 도전 · 망고 가공품</h2>
+          <p class="s-lead">2026년 12월, 망고청과 망고 젤리 스틱 시제품 실습을 마쳤습니다. 2027년 상품화를 준비하고 있습니다.</p>
+        </header>
+        <div class="products">
+          <article class="product">
+            <span class="product__badge">2026년 12월 시제품 완성</span>
+            <h3>망고청</h3>
+            <p>스파우트 파우치에 담아 짜서 쓰는 망고청 시제품입니다.</p>
+            <span class="product__soon">2027년 상품화 준비 중</span>
+          </article>
+          <article class="product">
+            <span class="product__badge">2026년 12월 시제품 완성</span>
+            <h3>망고 젤리 스틱</h3>
+            <p>스틱 파우치에 담은 한입 망고 젤리 시제품입니다.</p>
+            <span class="product__soon">2027년 상품화 준비 중</span>
+          </article>
+        </div>
+        <p class="line-note">2027년, 생과와 함께 새로운 맛으로 찾아뵙겠습니다.</p>
+      </div>
+      <figure class="frame-dark">
+        <div class="frame-dark__card">
+          <img src="assets/farm/cheong-prototype.jpg" alt="2026년 12월 시제품 — 위쪽 스파우트 파우치 3개가 망고청, 아래 스틱 파우치 6개가 망고 젤리 스틱" width="901" height="1600">
+          <p class="frame-dark__caption">2026년 12월 시제품 — 위 3개 파우치가 망고청, 아래 6개가 망고 젤리 스틱</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 07 온라인 채널 ===================== -->
+  <section class="slide slide--channels" data-title="온라인에서 만나요" data-desc="자사몰 · 스마트스토어 · 네이버 지도 · 블로그 · 인스타그램 · 유튜브 · 페이스북" aria-label="온라인에서 만나요 — QR 코드와 채널">
+    <div class="pad channels">
+      <header class="s-head">
+        <p class="eyebrow">온라인 채널</p>
+        <h2 class="s-title">온라인에서 만나요</h2>
+        <p class="s-lead">폰 카메라로 QR을 비추면 바로 열립니다. 카드를 눌러도 이동합니다.</p>
+      </header>
+      <div class="qr-grid">
+        <a class="qr-card" href="https://compec.cafe24.com/" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-cafe24.svg" alt="자사몰 QR 코드" width="360" height="360" loading="lazy">
+          <span class="qr-card__k">공식 자사몰</span>
+          <strong class="qr-card__t">서홍애플망고 자사몰</strong>
+          <span class="qr-card__u">compec.cafe24.com</span>
+        </a>
+        <a class="qr-card" href="https://smartstore.naver.com/compec" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-smartstore.svg" alt="네이버 스마트스토어 QR 코드" width="360" height="360" loading="lazy">
+          <span class="qr-card__k">네이버 스마트스토어</span>
+          <strong class="qr-card__t">해남달마망고</strong>
+          <span class="qr-card__u">smartstore.naver.com/compec</span>
+        </a>
+        <a class="qr-card" href="https://map.naver.com/p/entry/place/1499720249" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-map.svg" alt="네이버 지도 농장 위치 QR 코드" width="360" height="360" loading="lazy">
+          <span class="qr-card__k">네이버 지도</span>
+          <strong class="qr-card__t">농장 찾아오기</strong>
+          <span class="qr-card__u">map.naver.com</span>
+        </a>
+        <a class="qr-card" href="https://www.instagram.com/pakyongmun/" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-instagram.svg" alt="인스타그램 QR 코드" width="360" height="360" loading="lazy">
+          <span class="qr-card__k">인스타그램</span>
+          <strong class="qr-card__t">@pakyongmun</strong>
+          <span class="qr-card__u">instagram.com/pakyongmun</span>
+        </a>
+      </div>
+      <div class="link-row">
+        <a class="link-card" href="https://blog.naver.com/compec" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-blog.svg" alt="" width="240" height="240" loading="lazy">
+          <span class="link-card__body"><strong>네이버 블로그</strong><small>blog.naver.com/compec</small></span>
+          <span class="link-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-card" href="https://youtube.com/@eplemangofarm" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-youtube.svg" alt="" width="240" height="240" loading="lazy">
+          <span class="link-card__body"><strong>유튜브</strong><small>youtube.com/@eplemangofarm</small></span>
+          <span class="link-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-card" href="https://www.facebook.com/share/1DeiAPYEWK/" target="_blank" rel="noopener">
+          <img src="assets/farm/qr-facebook.svg" alt="" width="240" height="240" loading="lazy">
+          <span class="link-card__body"><strong>페이스북</strong><small>서홍애플망고 소식</small></span>
+          <span class="link-card__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 오시는 길 & 감사합니다 ===================== -->
+  <section class="slide slide--split split--finale" data-title="오시는 길 &amp; 감사합니다" data-desc="전남 해남군 북평면 땅끝해안로 3727-25 · 대표 박용문 · compec15@gmail.com" data-thumb="assets/farm/single-mango.jpg" aria-label="오시는 길 그리고 감사합니다">
+    <div class="split split--finale">
+      <div class="split__text pad">
+        <header class="s-head">
+          <p class="eyebrow">오시는 길</p>
+          <h2 class="s-title">농장에 오시는 길</h2>
+        </header>
+        <ul class="visit">
+          <li><span class="visit__k">주소</span><p class="visit__v">전남 해남군 북평면<br>땅끝해안로 3727-25</p></li>
+          <li><span class="visit__k">대표</span><p class="visit__v">박용문</p></li>
+          <li><span class="visit__k">이메일</span><p class="visit__v"><a href="mailto:compec15@gmail.com">compec15@gmail.com</a></p></li>
+        </ul>
+        <div class="visit__qr">
+          <img src="assets/farm/qr-map.svg" alt="네이버 지도로 농장 위치를 여는 QR 코드" width="360" height="360">
+          <div>
+            <strong>네이버 지도에서 농장 보기</strong>
+            <span>폰 카메라로 QR을 비추면 지도가 열립니다.</span>
+          </div>
+        </div>
+        <p class="note-pill note-pill--sm">2026년 생과 판매 마감 · 2027년 여름 다시 수확 예정</p>
+      </div>
+      <div class="finale-panel">
+        <span class="finale-panel__mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 9-5.5 15-16 16 0-10 5.5-15.5 16-16z"/><path d="M4.5 19.5C8 15 11.5 12.5 15.5 10.5"/></svg></span>
+        <p class="eyebrow eyebrow--light">해남 서홍 애플망고농장 · 바른해농장</p>
+        <h2 class="finale-panel__big">감사합니다</h2>
+        <p class="finale-panel__sub">2027년 여름,<br>더 달콤한 서홍애플망고로<br>다시 찾아뵙겠습니다.</p>
+        <p class="finale-panel__small">전남 해남군 북평면 땅끝해안로 3727-25</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 진행바 (클릭 이동) -->
+<div class="progress" id="progress" role="tablist" aria-label="슬라이드 진행"></div>
+
+<!-- 하단 툴바 -->
+<nav class="toolbar" id="toolbar" aria-label="슬라이드 조작">
+  <button class="tb" id="btn-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+  </button>
+  <span class="tb-counter" id="counter" aria-live="polite">01 / 08</span>
+  <div class="dots" id="dots" aria-label="슬라이드 바로가기"></div>
+  <span class="tb-div" aria-hidden="true"></span>
+  <button class="tb" id="btn-ov" type="button" aria-label="목차 열기" title="목차 (O)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+    <span class="tb-label">목차</span>
+  </button>
+  <button class="tb" id="btn-fs" type="button" aria-label="전체화면" title="전체화면 (F)" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <span class="tb-label" id="fs-label">전체화면</span>
+  </button>
+  <button class="tb tb--next" id="btn-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+  </button>
+</nav>
+
+<!-- 목차 오버레이 -->
+<div class="overview" id="overview" role="dialog" aria-modal="true" aria-labelledby="ov-title" hidden>
+  <div class="overview__panel">
+    <div class="overview__head">
+      <div>
+        <h2 id="ov-title">목차</h2>
+        <p>보고 싶은 장을 누르면 바로 이동합니다 · Esc 닫기</p>
+      </div>
+      <button class="overview__close" id="ov-close" type="button">닫기 (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+</div>
+
+<noscript><p class="noscript">이 소개서는 자바스크립트가 필요합니다.</p></noscript>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var cur = 0;
+  var overviewOpen = false;
+
+  /* ---------- 모바일 모드 (세로 화면·좁은 화면) ---------- */
+  var mq = window.matchMedia('(max-width: 760px), (orientation: portrait) and (max-width: 1024px)');
+  function applyMobile() {
+    var forced = /[?&]mobile=1/.test(location.search);
+    root.classList.toggle('mobile', forced || mq.matches);
+  }
+  applyMobile();
+  if (mq.addEventListener) mq.addEventListener('change', applyMobile); else if (mq.addListener) mq.addListener(applyMobile);
+
+  /* ---------- 진행바 · 점 · 목차 카드 생성 ---------- */
+  var segbar = document.getElementById('progress');
+  var dots = document.getElementById('dots');
+  var grid = document.getElementById('ov-grid');
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  slides.forEach(function (s, i) {
+    var label = (i + 1) + '번 슬라이드: ' + s.dataset.title;
+
+    var seg = document.createElement('button');
+    seg.type = 'button'; seg.className = 'seg'; seg.setAttribute('role', 'tab');
+    seg.setAttribute('aria-label', label);
+    seg.addEventListener('click', function () { go(i); });
+    segbar.appendChild(seg);
+
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label', label);
+    d.addEventListener('click', function () { go(i); });
+    dots.appendChild(d);
+
+    var card = document.createElement('button');
+    card.type = 'button'; card.className = 'ov-card';
+    var thumb = s.dataset.thumb
+      ? '<span class="ov-card__thumb" style="background-image:url(\'' + s.dataset.thumb + '\')"></span>'
+      : '<span class="ov-card__thumb ov-card__thumb--plain">' + pad2(i + 1) + '</span>';
+    card.innerHTML = thumb +
+      '<span class="ov-card__meta"><span class="ov-card__n">' + pad2(i + 1) + '</span>' +
+      '<strong>' + s.dataset.title + '</strong>' +
+      '<span class="ov-card__d">' + (s.dataset.desc || '') + '</span></span>';
+    card.setAttribute('aria-label', label + ' 로 이동');
+    card.addEventListener('click', function () { closeOverview(); go(i); });
+    grid.appendChild(card);
+  });
+
+  var counter = document.getElementById('counter');
+  var segs = Array.prototype.slice.call(segbar.children);
+  var dotEls = Array.prototype.slice.call(dots.children);
+  var ovCards = Array.prototype.slice.call(grid.children);
+
+  function render() {
+    slides.forEach(function (s, i) {
+      var on = (i === cur);
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    counter.textContent = pad2(cur + 1) + ' / ' + pad2(total);
+    segs.forEach(function (b, i) { b.classList.toggle('is-on', i <= cur); b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+    dotEls.forEach(function (b, i) { b.classList.toggle('is-on', i === cur); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    ovCards.forEach(function (b, i) { b.classList.toggle('is-cur', i === cur); });
+    if (root.classList.contains('mobile')) slides[cur].scrollTop = 0;
+    if (location.hash !== '#' + (cur + 1)) {
+      try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === cur) return;
+    cur = n;
+    render();
+  }
+  function next() { if (cur < total - 1) go(cur + 1); }
+  function prev() { if (cur > 0) go(cur - 1); }
+
+  function fromHash() {
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    return (n >= 1 && n <= total) ? n - 1 : 0;
+  }
+
+  /* ---------- 툴바 ---------- */
+  function blurAfter(fn) {
+    return function (e) { fn(e); if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); };
+  }
+  document.getElementById('btn-prev').addEventListener('click', blurAfter(prev));
+  document.getElementById('btn-next').addEventListener('click', blurAfter(next));
+  document.getElementById('btn-ov').addEventListener('click', blurAfter(openOverview));
+  document.getElementById('btn-fs').addEventListener('click', blurAfter(toggleFs));
+
+  /* ---------- 전체화면 ---------- */
+  var fsBtn = document.getElementById('btn-fs');
+  var fsLabel = document.getElementById('fs-label');
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function toggleFs() {
+    if (isFs()) {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) { try { exit.call(document); } catch (e) { /* ignore */ } }
+    } else {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  function syncFs() {
+    var on = isFs();
+    fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fsBtn.setAttribute('aria-label', on ? '전체화면 나가기' : '전체화면');
+    fsLabel.textContent = on ? '나가기' : '전체화면';
+  }
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+
+  /* ---------- 목차 오버레이 ---------- */
+  var overview = document.getElementById('overview');
+  var ovClose = document.getElementById('ov-close');
+  var lastFocus = null;
+  function openOverview() {
+    if (overviewOpen) return;
+    overviewOpen = true;
+    lastFocus = document.activeElement;
+    overview.hidden = false;
+    /* 두 프레임 뒤 열어 opacity 전환이 살아나게 */
+    requestAnimationFrame(function () { requestAnimationFrame(function () { overview.classList.add('is-open'); }); });
+    document.body.classList.add('ov-open');
+    if (ovCards[cur]) { try { ovCards[cur].focus({ preventScroll: true }); } catch (e) { ovCards[cur].focus(); } }
+  }
+  function closeOverview() {
+    if (!overviewOpen) return;
+    overviewOpen = false;
+    overview.classList.remove('is-open');
+    document.body.classList.remove('ov-open');
+    window.setTimeout(function () { if (!overviewOpen) overview.hidden = true; }, 230);
+    if (lastFocus && lastFocus.focus && !lastFocus.classList.contains('tb')) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  ovClose.addEventListener('click', closeOverview);
+  overview.addEventListener('mousedown', function (e) { if (e.target === overview) closeOverview(); });
+
+  /* ---------- 키보드 ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (overviewOpen) {
+      if (k === 'Escape' || k === 'o' || k === 'O' || k === 'm' || k === 'M') { e.preventDefault(); closeOverview(); return; }
+      if (k === 'Tab') {
+        var f = [ovClose].concat(ovCards);
+        var idx = f.indexOf(document.activeElement);
+        e.preventDefault();
+        var to = e.shiftKey ? (idx <= 0 ? f.length - 1 : idx - 1) : (idx === f.length - 1 || idx < 0 ? 0 : idx + 1);
+        f[to].focus();
+      }
+      return;
+    }
+    switch (k) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(total - 1); break;
+      case 'f': case 'F': e.preventDefault(); toggleFs(); break;
+      case 'o': case 'O': case 'm': case 'M': e.preventDefault(); openOverview(); break;
+      default:
+        if (/^[1-8]$/.test(k)) { go(Number(k) - 1); }
+    }
+  });
+
+  /* ---------- 터치 스와이프 ---------- */
+  var stage = document.getElementById('stage');
+  var tx = 0, ty = 0, tt = 0;
+  stage.addEventListener('touchstart', function (e) {
+    var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now();
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Date.now() - tt < 900 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  /* ---------- 마우스로 빈 곳 클릭 → 다음 (PC만) ---------- */
+  var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  slides.forEach(function (s, i) {
+    s.addEventListener('click', function (e) {
+      if (!finePointer) return;
+      if (e.target.closest('a, button')) return;
+      if (i === cur) next();
+    });
+  });
+
+  /* ---------- 툴바 자동 흐리게 ---------- */
+  var toolbar = document.getElementById('toolbar');
+  var idleTimer = null;
+  function wake() {
+    toolbar.classList.remove('is-idle');
+    if (idleTimer) window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(function () { toolbar.classList.add('is-idle'); }, 4500);
+  }
+  ['mousemove', 'mousedown', 'touchstart', 'keydown', 'focusin'].forEach(function (ev) {
+    document.addEventListener(ev, wake, { passive: true });
+  });
+  wake();
+
+  /* ---------- 해시 ---------- */
+  window.addEventListener('hashchange', function () {
+    var n = fromHash();
+    if (n !== cur) { cur = n; render(); }
+  });
+
+  /* ---------- 시작 ---------- */
+  cur = fromHash();
+  render();
+})();
+</script>
+</body>
+</html>

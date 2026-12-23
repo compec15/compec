@@ -114,6 +114,19 @@ GOAL_2027 = {
 
 FIXED_LINKS = [
     {
+        "group": "농장 안내",
+        "item": {
+            "label": "발표용 농장 소개서",
+            "desc": (
+                "방문객·거래처에게 TV·모니터로 보여 주는 16:9 슬라이드 8장 "
+                "(농장 소개 · 가격 안내 · QR 채널 · 오시는 길)"
+            ),
+            "url": "https://compec15.github.io/compec/farm.html",
+            "icon": "leaf",
+            "tone": "mango",
+        },
+    },
+    {
         "group": "구글 시트",
         "item": {
             "label": "서홍애플망고 시설재배력 (800평)",
