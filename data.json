@@ -5,68 +5,60 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-24T08:34:15+09:00",
+  "updatedAt": "2026-12-25T08:31:25+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-24T08:34",
-      "code": "cloudy",
-      "condition": "흐림",
+      "observed": "2026-12-25T08:31",
+      "code": "mostly-cloudy",
+      "condition": "구름 많음",
       "tempC": 5,
-      "feelsC": 5,
-      "humidity": 85,
-      "windKmh": 5,
-      "windDir": "북풍"
+      "feelsC": 0,
+      "humidity": 82,
+      "windKmh": 18,
+      "windDir": "북서풍"
     },
     "today": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "code": "rain",
       "condition": "비",
-      "highC": 11,
-      "lowC": 4,
-      "precipChance": 87,
-      "sunrise": "07:37",
+      "highC": 7,
+      "lowC": -1,
+      "precipChance": 100,
+      "sunrise": "07:38",
       "sunset": "17:28"
     },
     "days": [
-      {
-        "date": "2026-12-24",
-        "code": "rain",
-        "condition": "비",
-        "highC": 11,
-        "lowC": 4,
-        "precipChance": 87
-      },
       {
         "date": "2026-12-25",
         "code": "rain",
         "condition": "비",
         "highC": 7,
         "lowC": -1,
-        "precipChance": 98
+        "precipChance": 100
       },
       {
         "date": "2026-12-26",
-        "code": "snow",
-        "condition": "눈",
+        "code": "cloudy",
+        "condition": "Flurries",
         "highC": -1,
-        "lowC": -4,
-        "precipChance": 71
+        "lowC": -3,
+        "precipChance": 67
       },
       {
         "date": "2026-12-27",
         "code": "cloudy",
         "condition": "Flurries",
         "highC": 3,
-        "lowC": -4,
-        "precipChance": 59
+        "lowC": -3,
+        "precipChance": 57
       },
       {
         "date": "2026-12-28",
         "code": "mostly-cloudy",
         "condition": "구름 많음",
-        "highC": 7,
+        "highC": 8,
         "lowC": 3,
         "precipChance": 0
       },
@@ -82,20 +74,28 @@
         "date": "2026-12-30",
         "code": "partly-cloudy",
         "condition": "구름 조금",
-        "highC": 7,
-        "lowC": 0,
+        "highC": 6,
+        "lowC": -1,
         "precipChance": 0
+      },
+      {
+        "date": "2026-12-31",
+        "code": "drizzle",
+        "condition": "이슬비",
+        "highC": 7,
+        "lowC": 3,
+        "precipChance": 69
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-24T08:00:00+09:00",
+      "observed": "2026-12-25T08:00:00+09:00",
       "pm10": {
-        "value": 14.0,
+        "value": 12.0,
         "grade": "좋음"
       },
       "pm25": {
-        "value": 14.0,
+        "value": 13.0,
         "grade": "좋음"
       }
     },
@@ -103,28 +103,6 @@
     "airAttribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
   },
   "schedule": [
-    {
-      "id": "20261224_ffjorlipd0ccinupc1n986oapc",
-      "date": "2026-12-24",
-      "time": "",
-      "endTime": "",
-      "allDay": true,
-      "title": "크리스마스 이브",
-      "location": "",
-      "kind": "holiday",
-      "note": ""
-    },
-    {
-      "id": "moonphase+1798075680000",
-      "date": "2026-12-24",
-      "time": "",
-      "endTime": "",
-      "allDay": true,
-      "title": "보름달 10:28",
-      "location": "",
-      "kind": "moon",
-      "note": "달의 위상 (참고)"
-    },
     {
       "id": "20261225_btnvb580466nmohle97oth3hq0",
       "date": "2026-12-25",
