@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VIEWS = ['home', 'calendar', 'farm', 'links'];
+  var VIEWS = ['home', 'calendar', 'farmcal', 'farm', 'links'];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var DATA = null;
   var BASE = null; // 기준일(자정)
@@ -489,6 +489,192 @@
     }).join('') : '<li class="empty">등록된 알림이 없습니다.</li>';
   }
 
+  /* ---------------- 렌더: 농사 캘린더 ---------------- */
+
+  var FC = { year: null, mode: null };
+  var FC_STAGE = {};
+  var FC_STATUS_CLASS = {
+    '계속': 'is-continue', '신규': 'is-new', '확대': 'is-expand', '축소': 'is-reduce',
+    '시험': 'is-trial', '검토': 'is-review', '종료': 'is-end'
+  };
+
+  function fcData() {
+    var fc = DATA && DATA.farmCalendar;
+    return (fc && fc.years && typeof fc.years === 'object') ? fc : null;
+  }
+
+  function fcStatusClass(s) { return FC_STATUS_CLASS[s] || 'is-review'; }
+
+  function fcBadge(s) {
+    return '<span class="fc-badge ' + fcStatusClass(s) + '">' + esc(s) + '</span>';
+  }
+
+  function fcRange(a, b) { return a === b ? a + '월' : a + '~' + b + '월'; }
+
+  function fcNowMonth() { return BASE ? (BASE.getMonth() + 1) : 0; }
+  function fcNowYear() { return BASE ? String(BASE.getFullYear()) : ''; }
+
+  function fcInitState(d) {
+    var order = d.yearOrder || Object.keys(d.years);
+    if (!FC.year || !d.years[FC.year]) {
+      FC.year = d.years[d.defaultYear] ? String(d.defaultYear) : String(order[order.length - 1]);
+    }
+    if (!FC.mode) {
+      var narrow = window.matchMedia ? window.matchMedia('(max-width: 767px)').matches : window.innerWidth < 768;
+      FC.mode = narrow ? 'month' : 'year';
+    }
+  }
+
+  function fcByMonth(list) {
+    return (list || []).slice().sort(function (a, b) { return a.from - b.from; });
+  }
+
+  function fcYearHtml(d, items) {
+    if (!items.length) return '<p class="empty">이 해에 등록된 작목이 없습니다.</p>';
+    var nowY = fcNowYear(), nowM = fcNowMonth();
+    var heads = '';
+    for (var m = 1; m <= 12; m++) {
+      heads += '<span class="fc-m' + (FC.year === nowY && m === nowM ? ' is-now' : '') + '">' + m + '월</span>';
+    }
+
+    var rows = items.map(function (it) {
+      var months = fcByMonth(it.months);
+      var cells = '';
+      for (var c = 1; c <= 12; c++) cells += '<span class="fc-cell" style="grid-column:' + c + '"></span>';
+      var bars = months.map(function (sg) {
+        var span = Math.max(0, sg.to - sg.from + 1);
+        return '<div class="fc-bar stage-' + esc(sg.stage) + '" style="grid-column:' + sg.from + ' / span ' + span + '" title="' +
+          esc(fcRange(sg.from, sg.to) + ' · ' + sg.label) + '"><span>' + esc(sg.short || sg.label) + '</span></div>';
+      }).join('');
+      var detail = months.map(function (sg) {
+        return '<span class="fc-dchip"><b>' + fcRange(sg.from, sg.to) + '</b>' + esc(sg.label) + '</span>';
+      }).join('');
+      return '<div class="fc-grow" role="row">' +
+        '<div class="fc-glabel">' +
+          '<span class="fc-crop">' + esc(it.crop) + '</span>' +
+          '<span class="fc-sub">' + fcBadge(it.status) +
+            (it.place ? '<span class="fc-place">' + esc(it.place) + '</span>' : '') + '</span>' +
+        '</div>' +
+        '<div class="fc-track" aria-hidden="true">' + cells + bars + '</div>' +
+        '<div class="fc-gdetail">' + detail +
+          (it.note ? '<p class="fc-gnote">' + esc(it.note) + '</p>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="fc-gantt-scroll"><div class="fc-gantt" role="table" aria-label="' + esc(FC.year + '년 월별 작물 일정') + '">' +
+      '<div class="fc-ghead" role="row"><div class="fc-glabel-head">작목 · 상태</div><div class="fc-months">' + heads + '</div></div>' +
+      rows +
+      '</div></div>';
+  }
+
+  function fcMonthHtml(items) {
+    if (!items.length) return '<p class="empty">이 해에 등록된 작목이 없습니다.</p>';
+    var nowY = fcNowYear(), nowM = fcNowMonth();
+    var out = '<div class="fc-months-grid">';
+    for (var m = 1; m <= 12; m++) {
+      var rows = [];
+      items.forEach(function (it) {
+        (it.months || []).forEach(function (sg) {
+          if (m >= sg.from && m <= sg.to) rows.push({ it: it, sg: sg });
+        });
+      });
+      var isNow = (FC.year === nowY && m === nowM);
+      out += '<section class="fc-month-card' + (isNow ? ' is-now' : '') + (rows.length ? '' : ' is-empty') + '">' +
+        '<header class="fc-month-head"><span class="fc-month-num">' + m + '<small>월</small></span>' +
+        '<span class="fc-month-count">' + (rows.length ? rows.length + '개 작목' : '일정 없음') + '</span></header>';
+      if (rows.length) {
+        out += '<ul class="fc-month-list">' + rows.map(function (r) {
+          var sg = r.sg;
+          return '<li class="fc-mrow stage-' + esc(sg.stage) + '">' +
+            '<div class="fc-mrow-top"><span class="fc-mcrop">' + esc(r.it.crop) + '</span>' + fcBadge(r.it.status) + '</div>' +
+            '<div class="fc-mrow-act"><span class="fc-stage stage-' + esc(sg.stage) + '"><i></i>' + esc(FC_STAGE[sg.stage] || sg.stage) + '</span>' +
+              '<span>' + esc(sg.label) + '</span></div>' +
+            '<div class="fc-mrow-sub">' + esc(r.it.place || '') + (sg.from !== sg.to ? ' · ' + fcRange(sg.from, sg.to) : '') + '</div>' +
+            '</li>';
+        }).join('') + '</ul>';
+      } else {
+        out += '<p class="fc-month-empty">이 달에 잡힌 일정이 없습니다</p>';
+      }
+      out += '</section>';
+    }
+    return out + '</div>';
+  }
+
+  function renderFarmCal() {
+    var body = $('#fc-body');
+    if (!body) return;
+    var d = fcData();
+    if (!d) {
+      $('#fc-years').innerHTML = '';
+      $('#fc-modes').innerHTML = '';
+      $('#fc-stats').innerHTML = '';
+      $('#fc-legend').innerHTML = '';
+      $('#fc-count').textContent = '';
+      $('#fc-title').textContent = '농사 캘린더';
+      body.innerHTML = '<p class="empty">농사 캘린더 데이터가 아직 없습니다. farm-calendar.json을 추가한 뒤 갱신해 주세요.</p>';
+      return;
+    }
+    fcInitState(d);
+
+    var order = d.yearOrder || Object.keys(d.years);
+    var yd = d.years[FC.year] || {};
+    var items = yd.items || [];
+
+    FC_STAGE = {};
+    (d.stageLegend || []).forEach(function (sg) { FC_STAGE[sg.id] = sg.label; });
+
+    var sub = $('#fc-sub');
+    if (sub && d.subtitle) sub.textContent = d.subtitle + ' 해마다 이어 갈 작목과 새로 시작하거나 줄일 작목을 상태 배지로 점검합니다.';
+
+    // 연도 전환
+    $('#fc-years').innerHTML = order.map(function (y) {
+      var ydata = d.years[y] || {};
+      var on = (String(y) === FC.year);
+      return '<button type="button" class="fc-year' + (on ? ' is-active' : '') + '" data-fc-year="' + esc(y) + '" role="tab" aria-selected="' + on + '">' +
+        '<b>' + esc(y) + '년</b>' + (ydata.tag ? '<small>' + esc(ydata.tag) + '</small>' : '') + '</button>';
+    }).join('');
+
+    // 보기 방식 (연간 타임라인 / 월별 카드)
+    $('#fc-modes').innerHTML = [['year', '연간 보기'], ['month', '월별 보기']].map(function (mm) {
+      var on = (FC.mode === mm[0]);
+      return '<button type="button" class="fc-mode' + (on ? ' is-active' : '') + '" data-fc-mode="' + mm[0] + '" aria-pressed="' + on + '">' + mm[1] + '</button>';
+    }).join('');
+
+    // 상태 요약 카운트
+    var counts = {};
+    items.forEach(function (it) { counts[it.status] = (counts[it.status] || 0) + 1; });
+    var statuses = d.statuses || ['계속', '신규', '확대', '축소', '시험', '검토', '종료'];
+    $('#fc-stats').innerHTML =
+      '<div class="fc-stat fc-stat-total"><span class="k">등록 작목</span><span class="v">' + items.length + '<small>개</small></span></div>' +
+      statuses.map(function (s) {
+        var n = counts[s] || 0;
+        return '<div class="fc-stat ' + fcStatusClass(s) + (n ? '' : ' is-zero') + '"><span class="k">' + esc(s) + '</span><span class="v">' + n + '<small>개</small></span></div>';
+      }).join('');
+
+    // 단계 범례
+    $('#fc-legend').innerHTML = '<span class="fc-legend-title">단계</span>' + (d.stageLegend || []).map(function (sg) {
+      return '<span class="fc-legend-item"><i class="fc-swatch stage-' + esc(sg.id) + '" title="' + esc(sg.desc || '') + '"></i>' + esc(sg.label) + '</span>';
+    }).join('');
+
+    $('#fc-title').textContent = FC.year + '년 농사 캘린더';
+    $('#fc-count').textContent = (yd.tag ? yd.tag + ' · ' : '') + '작목 ' + items.length + '개';
+    body.innerHTML = (yd.note ? '<p class="fc-yearnote">' + esc(yd.note) + '</p>' : '') +
+      (FC.mode === 'month' ? fcMonthHtml(items) : fcYearHtml(d, items));
+  }
+
+  function bindFarmCal() {
+    var view = $('#view-farmcal');
+    if (!view) return;
+    view.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var yBtn = t.closest ? t.closest('[data-fc-year]') : null;
+      if (yBtn) { FC.year = yBtn.getAttribute('data-fc-year'); renderFarmCal(); return; }
+      var mBtn = t.closest ? t.closest('[data-fc-mode]') : null;
+      if (mBtn) { FC.mode = mBtn.getAttribute('data-fc-mode'); renderFarmCal(); }
+    });
+  }
+
   /* ---------------- 렌더: 농장 ---------------- */
 
   function renderFarm() {
@@ -683,7 +869,7 @@
 
   function viewTitle(v) {
     var base = 'AI 에이전트 파트너스 | 박용문 컨트롤 타워';
-    var map = { home: '', calendar: '캘린더 · 알림', farm: '농장 · 하우스', links: '시트 · 채널' };
+    var map = { home: '', calendar: '캘린더 · 알림', farmcal: '농사 캘린더', farm: '농장 · 하우스', links: '시트 · 채널' };
     return map[v] ? map[v] + ' · ' + base : base;
   }
 
@@ -700,6 +886,7 @@
     renderPotato();
     renderQuickLinks();
     renderCalendar();
+    renderFarmCal();
     renderFarm();
     renderGoal();
     renderLinks();
@@ -727,6 +914,7 @@
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// 등 */ }
     }
     setView(currentView(), { scroll: false });
+    bindFarmCal();
 
     fetch('data.json', { cache: 'no-store' })
       .then(function (res) {

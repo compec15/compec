@@ -38,6 +38,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg>
         <span>캘린더 · 알림</span>
       </a>
+      <a class="nav-item" href="#farmcal" data-nav="farmcal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/><path d="M12 18.2v-4.4M12 13.8c0-1.9 1.4-3.1 3.4-3.1 0 1.9-1.3 3.1-3.4 3.1zM12 13.8c0-1.9-1.4-3.1-3.4-3.1 0 1.9 1.3 3.1 3.4 3.1z"/></svg>
+        <span>농사 캘린더</span>
+      </a>
       <a class="nav-item" href="#farm" data-nav="farm">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c0 9-5.5 15-16 16 0-10 5.5-15.5 16-16z"/><path d="M4.5 19.5C8 15 11.5 12.5 15.5 10.5"/></svg>
         <span>농장 · 하우스</span>
@@ -71,6 +75,7 @@
     <nav class="tabs" aria-label="주요 메뉴">
       <a class="tab" href="#home" data-nav="home">홈</a>
       <a class="tab" href="#calendar" data-nav="calendar">캘린더</a>
+      <a class="tab" href="#farmcal" data-nav="farmcal">농사 캘린더</a>
       <a class="tab" href="#farm" data-nav="farm">농장</a>
       <a class="tab" href="#links" data-nav="links">시트</a>
     </nav>
@@ -169,6 +174,35 @@
           <ul class="rem-list" id="reminder-list"></ul>
         </section>
       </div>
+    </section>
+
+    <!-- 농사 캘린더 -->
+    <section class="view" id="view-farmcal" data-view="farmcal" hidden>
+      <div class="view-head">
+        <p class="eyebrow">1월~12월 연간 재배력</p>
+        <h1>농사 캘린더</h1>
+        <p class="view-sub" id="fc-sub">무엇을 언제 준비하고 심어 기르고 거두는지, 800평 망고와 600평 하우스·노지를 통틀어 한 해 흐름으로 정리한 달력입니다. 해마다 이어 갈 작목과 새로 시작하거나 줄일 작목을 상태 배지로 점검합니다.</p>
+      </div>
+
+      <section class="card fc-toolbar" aria-label="농사 캘린더 선택">
+        <div class="fc-toolbar-row">
+          <div class="fc-years" id="fc-years" role="tablist" aria-label="연도 선택"></div>
+          <div class="fc-modes" id="fc-modes" role="group" aria-label="보기 방식"></div>
+        </div>
+        <div class="fc-stats" id="fc-stats"></div>
+      </section>
+
+      <section class="card fc-card">
+        <header class="card-head">
+          <span class="dot dot-mango" aria-hidden="true"></span>
+          <h2 id="fc-title">농사 캘린더</h2>
+          <span class="card-head-note" id="fc-count"></span>
+        </header>
+        <div class="fc-legend" id="fc-legend" aria-label="단계 범례"></div>
+        <div id="fc-body"></div>
+      </section>
+
+      <p class="foot-note fc-foot">농사 캘린더는 캘린더 · 알림 탭의 실제 일정과 별도로, 한 해 동안 무엇을 준비·파종·재배·수확하는지 정리한 연간 재배력입니다. 월별 시기는 기록과 기준·예정·권장 시점이며, 해마다 farm-calendar.json만 고치면 다음 해 계획으로 이어집니다. 금액·연락처 같은 민감 정보는 담지 않습니다.</p>
     </section>
 
     <!-- 농장 -->

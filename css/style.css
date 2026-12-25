@@ -1185,6 +1185,351 @@ svg { display: block; }
   line-height: 1.6;
 }
 
+/* ---------- 농사 캘린더 ---------- */
+
+.fc-toolbar { padding: 16px 20px 18px; }
+.fc-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.fc-years {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+.fc-year {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.fc-year b { font-size: 14.5px; font-weight: 750; letter-spacing: -0.02em; }
+.fc-year small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.fc-year:hover { background: rgba(255, 255, 255, 0.05); color: var(--text); }
+.fc-year.is-active {
+  background: linear-gradient(145deg, #ffcf7a, var(--mango) 48%, var(--mango-deep));
+  color: #1a1206;
+  box-shadow: 0 8px 20px -12px rgba(255, 163, 64, 0.9);
+}
+.fc-year.is-active small { color: rgba(26, 18, 6, 0.72); }
+.fc-year:focus-visible,
+.fc-mode:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
+
+.fc-modes {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+.fc-mode {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.fc-mode:hover { color: var(--text); }
+.fc-mode.is-active {
+  background: rgba(110, 231, 183, 0.14);
+  color: #b6f3d7;
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.3);
+}
+
+.fc-stats { display: flex; flex-wrap: wrap; gap: 7px; }
+.fc-stat {
+  flex: 1 1 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 8px 11px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid var(--line);
+}
+.fc-stat .k { font-size: 10.5px; font-weight: 650; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.fc-stat .v {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.fc-stat .v small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.fc-stat-total { background: rgba(255, 181, 71, 0.1); border-color: rgba(255, 181, 71, 0.32); }
+.fc-stat-total .k { color: #ffd8a1; }
+.fc-stat-total .v { color: #ffd8a1; }
+.fc-stat.is-zero { opacity: 0.42; }
+.fc-stat.is-continue .v { color: #a9f0d3; }
+.fc-stat.is-new .v { color: #ffd8a1; }
+.fc-stat.is-expand .v { color: #cbe4ff; }
+.fc-stat.is-reduce .v { color: #ffc3b8; }
+.fc-stat.is-trial .v { color: #ded3ff; }
+.fc-stat.is-review .v { color: #d3ddd8; }
+.fc-stat.is-end .v { color: #9aa7a1; }
+
+/* 단계 색상 (fc-bar · fc-stage · fc-swatch 공통 변수) */
+.stage-prep  { --st: #8ec5ff; --st-bg: rgba(142, 197, 255, 0.17); --st-bd: rgba(142, 197, 255, 0.42); --st-tx: #d5e8ff; }
+.stage-plant { --st: #6ee7b7; --st-bg: rgba(110, 231, 183, 0.16); --st-bd: rgba(110, 231, 183, 0.42); --st-tx: #c8f7e2; }
+.stage-grow  { --st: #9bc97d; --st-bg: rgba(155, 201, 125, 0.17); --st-bd: rgba(155, 201, 125, 0.42); --st-tx: #e2f2d5; }
+.stage-harvest { --st: #ffb547; --st-bg: rgba(255, 181, 71, 0.22); --st-bd: rgba(255, 181, 71, 0.5); --st-tx: #ffe4ba; }
+.stage-rest  { --st: #8b9c96; --st-bg: rgba(139, 156, 150, 0.15); --st-bd: rgba(139, 156, 150, 0.36); --st-tx: #d3ddd8; }
+.stage-admin { --st: #b49cff; --st-bg: rgba(180, 156, 255, 0.18); --st-bd: rgba(180, 156, 255, 0.44); --st-tx: #e6deff; }
+
+/* 상태 배지 */
+.fc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.35;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  width: fit-content;
+}
+.fc-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.fc-badge.is-continue { color: #a9f0d3; background: rgba(110, 231, 183, 0.12); border-color: rgba(110, 231, 183, 0.28); }
+.fc-badge.is-new { color: #ffd8a1; background: rgba(255, 181, 71, 0.13); border-color: rgba(255, 181, 71, 0.3); }
+.fc-badge.is-expand { color: #cbe4ff; background: rgba(142, 197, 255, 0.12); border-color: rgba(142, 197, 255, 0.28); }
+.fc-badge.is-reduce { color: #ffc3b8; background: rgba(255, 154, 139, 0.12); border-color: rgba(255, 154, 139, 0.3); }
+.fc-badge.is-trial { color: #ded3ff; background: rgba(180, 156, 255, 0.13); border-color: rgba(180, 156, 255, 0.32); }
+.fc-badge.is-review { color: #c3d0ca; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+.fc-badge.is-end { color: #9aa7a1; background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.12); border-style: dashed; }
+
+/* 범례 */
+.fc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.fc-legend-title { font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-right: 2px; }
+.fc-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fc-swatch { width: 12px; height: 12px; border-radius: 4px; background: var(--st); flex: 0 0 auto; }
+
+.fc-yearnote {
+  margin: 12px 2px 2px;
+  font-size: 11.8px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 연간 보기 — 1~12월 가로 타임라인 */
+.fc-gantt-scroll { overflow-x: auto; margin: 12px -4px 0; padding: 0 4px 4px; -webkit-overflow-scrolling: touch; }
+.fc-gantt { min-width: 820px; }
+.fc-ghead,
+.fc-grow { display: grid; grid-template-columns: 208px minmax(0, 1fr); column-gap: 14px; }
+.fc-ghead { align-items: end; padding: 4px 0 9px; }
+.fc-glabel-head {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+  padding-left: 2px;
+}
+.fc-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.fc-m {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.fc-m.is-now { color: var(--mango); }
+
+.fc-grow {
+  align-items: start;
+  padding: 12px 0 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+}
+.fc-glabel { grid-column: 1; grid-row: 1 / span 2; min-width: 0; padding-right: 2px; }
+.fc-crop {
+  display: block;
+  font-size: 13.6px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  line-height: 1.4;
+}
+.fc-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-top: 5px; }
+.fc-place { font-size: 10.6px; color: var(--muted); line-height: 1.4; }
+
+.fc-track {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  min-height: 28px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.022);
+}
+.fc-cell {
+  grid-row: 1;
+  align-self: stretch;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.fc-cell:nth-child(12) { border-right: 0; }
+.fc-bar {
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  margin: 0 1px;
+  padding: 5px 7px;
+  min-height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--st-bd);
+  border-left: 3px solid var(--st);
+  background: var(--st-bg);
+  color: var(--st-tx);
+  font-size: 10.8px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-gdetail {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.fc-dchip { font-size: 11.2px; color: var(--text-dim); line-height: 1.5; }
+.fc-dchip b {
+  color: var(--muted);
+  font-weight: 650;
+  margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.fc-gnote {
+  flex-basis: 100%;
+  font-size: 11.2px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 2px;
+}
+
+/* 월별 보기 — 1~12월 카드 */
+.fc-months-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.fc-month-card {
+  min-width: 0;
+  padding: 12px 14px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.028);
+}
+.fc-month-card.is-empty { background: rgba(255, 255, 255, 0.012); }
+.fc-month-card.is-now {
+  border-color: rgba(255, 181, 71, 0.36);
+  background: linear-gradient(160deg, rgba(255, 181, 71, 0.09), rgba(255, 181, 71, 0.02));
+}
+.fc-month-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.fc-month-num {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.fc-month-num small { font-size: 11px; font-weight: 650; color: var(--muted); margin-left: 2px; }
+.fc-month-card.is-now .fc-month-num { color: var(--mango); }
+.fc-month-count { margin-left: auto; font-size: 10.8px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.fc-month-list { display: flex; flex-direction: column; gap: 9px; }
+.fc-mrow { padding-left: 9px; border-left: 2px solid var(--st, rgba(255, 255, 255, 0.14)); }
+.fc-mrow-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
+.fc-mcrop { font-size: 12.6px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.fc-mrow-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 3px;
+  font-size: 11.8px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.fc-mrow-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.fc-month-empty { font-size: 11.3px; color: var(--muted); padding: 2px 0; }
+.fc-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.8px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--st-bg);
+  border: 1px solid var(--st-bd);
+  color: var(--st-tx);
+  white-space: nowrap;
+}
+.fc-stage i { width: 5px; height: 5px; border-radius: 50%; background: var(--st); flex: 0 0 auto; }
+
+.fc-foot { margin-top: 18px; }
+
 /* ---------- 반응형 ---------- */
 
 @media (max-width: 1180px) {
@@ -1311,4 +1656,46 @@ svg { display: block; }
   .sidebar, .headbar, .loader { display: none !important; }
   .main { margin: 0; padding: 0; max-width: none; }
   .card, .hero, .link-card { border: 1px solid #ddd; box-shadow: none; background: #fff; }
+}
+
+/* ---------- 농사 캘린더 반응형 ---------- */
+
+@media (max-width: 1180px) {
+  .fc-glabel,
+  .fc-glabel-head {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #101815;
+    margin-left: -4px;
+    padding-left: 4px;
+    padding-right: 10px;
+    align-self: stretch;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .fc-glabel-head { display: flex; align-items: flex-end; }
+}
+
+@media (max-width: 767px) {
+  .fc-toolbar { padding: 13px 13px 14px; }
+  .fc-toolbar-row { margin-bottom: 11px; gap: 8px; }
+  .fc-years { flex: 1 1 100%; }
+  .fc-year { flex: 1 1 0; justify-content: center; padding: 8px 8px; }
+  .fc-modes { margin-left: 0; width: 100%; }
+  .fc-mode { flex: 1 1 0; text-align: center; padding: 7px 8px; }
+  .fc-stat { flex: 1 1 calc(25% - 7px); padding: 7px 8px 8px; }
+  .fc-stat .k { font-size: 10px; }
+  .fc-stat .v { font-size: 16px; }
+  .fc-legend { font-size: 10.8px; gap: 5px 10px; padding: 9px 10px; }
+  .fc-yearnote { font-size: 11.2px; }
+  .fc-gantt { min-width: 760px; }
+  .fc-ghead,
+  .fc-grow { grid-template-columns: 132px minmax(0, 1fr); column-gap: 10px; }
+  .fc-crop { font-size: 12.4px; }
+  .fc-place { font-size: 10px; }
+  .fc-dchip { font-size: 10.8px; }
+  .fc-gnote { font-size: 10.8px; }
+  .fc-months-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+  .fc-month-card { padding: 12px 13px 13px; }
+  .fc-month-num { font-size: 17px; }
 }

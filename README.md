@@ -24,6 +24,7 @@
 | --- | --- |
 | 홈 | 오늘의 핵심 브리핑, 해남 북평면 날씨(7일·미세먼지), 다가오는 일정 TOP 3, 겨울 감자 진행률, 빠른 바로가기 + 🎯 2027년 핵심 목표 카드 |
 | 캘린더 · 알림 | 구글 캘린더에서 가져온 향후 14일 일정 + 등록해 둔 알림(디데이) |
+| 농사 캘린더 | 1~12월 연간 재배력(`#farmcal`) — 연도 전환(2026 ↔ 2027), 연간 타임라인 / 월별 카드 보기, 상태 배지(계속 · 신규 · 확대 · 축소 · 시험 · 검토 · 종료)와 상태별 요약 카운트, 단계 범례. 800평 망고 · 600평 하우스 · 노지를 통틀어 하나의 타임라인으로 보여 줍니다 |
 | 농장 · 하우스 | 🎯 2027년 핵심 목표 카드, 800평 애플망고 개요, 600평 비가림 하우스 작물 현황, 최근 작업일지 5건 |
 | 시트 · 채널 | 문서(상품화 기획서), 구글 시트 4종(과수경영기록장 · 비가림 하우스 영농관리장 · 개인 가계부 · 서홍애플망고 시설재배력), 네이버 블로그, 카페24 자사몰, 스마트스토어 바로가기 |
 
@@ -35,10 +36,11 @@
 
 ```
 control-tower/
-├── index.html          화면 뼈대 (뷰 4개)
+├── index.html          화면 뼈대 (뷰 5개)
 ├── css/style.css       스타일·반응형
 ├── js/app.js           data.json을 읽어 렌더링
 ├── data.json           ← 매일 바뀌는 데이터는 모두 여기
+├── farm-calendar.json  ← 농사 캘린더 원본 (연도별 작목·월별 일정, 손으로 편집)
 └── tools/
     ├── update-data.py  데이터 자동 갱신 (날씨·캘린더·600평 시트)
     └── deploy.sh       저장소 push + GitHub Pages 활성화
@@ -82,6 +84,20 @@ control-tower/
     "products": [ { "name", "tone", "facts": [], "spec" } ],
     "done":     [ { "date", "text" } ],
     "steps":    [ { "label", "status": "next|doing|todo" } ]
+  },
+  "farmCalendar": {                      // farm-calendar.json을 그대로 옮겨 담은 값
+    "defaultYear": "2027", "yearOrder": ["2026", "2027"],
+    "stageLegend": [ { "id": "prep|plant|grow|harvest|rest|admin", "label", "desc" } ],
+    "statuses": ["계속", "신규", "확대", "축소", "시험", "검토", "종료"],
+    "years": {
+      "2027": {
+        "label", "tag", "note",
+        "items": [
+          { "id", "crop", "place", "status", "note",
+            "months": [ { "from": 1, "to": 2, "stage": "grow", "short": "막대 문구", "label": "상세 문구" } ] }
+        ]
+      }
+    }
   }
 }
 ```
@@ -98,6 +114,7 @@ control-tower/
 - 링크 추가: `links[].items`에 카드 한 줄 추가. 단, `서홍애플망고 시설재배력 (800평)` 카드는 `update-data.py`의 `FIXED_LINKS`에 들어 있어 자동 갱신 때 빠지거나 되살아나므로, 주소·문구를 바꾸려면 `tools/update-data.py`의 `FIXED_LINKS`도 같이 고쳐 주세요.
 - 일정 메모: `schedule[]`의 해당 `id` 항목 `note` 수정 (자동 갱신 때 `id` 기준으로 유지됩니다)
 - 2027년 목표 진행 상황: `data.json`의 `goal2027.steps[].status`를 `todo` → `doing` → `done`으로 바꾸면 카드에 바로 반영됩니다. 단, `goal2027` 블록이 통째로 비면 `update-data.py`가 `GOAL_2027` 기본값으로 되살리므로 내용은 `tools/update-data.py`의 `GOAL_2027`도 같이 고쳐 주세요.
+- 농사 캘린더(연도별 작목·일정): **`farm-calendar.json`만 고치면** 됩니다. 매일 갱신(`update-data.py`) 때 이 파일을 그대로 읽어 `data.json["farmCalendar"]`에 넣습니다. 해를 넘길 때는 `years`에 `"2028"` 블록을 추가하고 `yearOrder`에 넣으면 연도 버튼이 하나 늘어납니다. `stage` 값은 `prep` `plant` `grow` `harvest` `rest` `admin`, `status` 값은 `계속` `신규` `확대` `축소` `시험` `검토` `종료` 중 하나를 씁니다. 파일이 없거나 형식이 어긋나면 갱신은 이전 `farmCalendar` 값을 그대로 둡니다.
 
 ## 매일 자동 갱신
 

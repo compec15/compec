@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data.json"
+FARM_CALENDAR_PATH = ROOT / "farm-calendar.json"
 WEEK = ["일", "월", "화", "수", "목", "금", "토"]
 
 COND = {
@@ -40,6 +41,9 @@ COND = {
     "thunderstorm": ("천둥·번개", "rain"),
     "snow": ("눈", "snow"),
     "fog": ("안개", "fog"),
+    "haze": ("연무", "fog"),
+    "windy": ("바람 많음", "cloudy"),
+    "breezy": ("바람 있음", "cloudy"),
 }
 
 WIND = {
@@ -167,6 +171,54 @@ def ensure_fixed_links(data: dict) -> None:
                 changed = True
         if changed:
             log(f"· 고정 바로가기 갱신: {item['label']}")
+
+
+# --------------------------------------------------------------------------
+# 농사 캘린더 (별도 파일 farm-calendar.json → data.json["farmCalendar"])
+#   연도별 작목·일정은 farm-calendar.json 하나만 고치면 다음 날 갱신 때 그대로 실린다.
+#   파일이 없거나 형식이 어긋나면 이전 data.json의 farmCalendar 값을 그대로 둔다.
+# --------------------------------------------------------------------------
+
+def load_farm_calendar() -> dict | None:
+    if not FARM_CALENDAR_PATH.exists():
+        log("- farm-calendar.json이 없어 농사 캘린더는 이전 값을 유지합니다.")
+        return None
+    try:
+        cal = json.loads(FARM_CALENDAR_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        log(f"! farm-calendar.json을 읽지 못했습니다({exc}). 이전 농사 캘린더 값을 유지합니다.")
+        return None
+    years = cal.get("years") if isinstance(cal, dict) else None
+    if not isinstance(years, dict) or not years:
+        log("! farm-calendar.json에 years가 없어 이전 농사 캘린더 값을 유지합니다.")
+        return None
+    order = cal.get("yearOrder") or list(years.keys())
+    cal["yearOrder"] = [str(y) for y in order if str(y) in years]
+    if not cal["yearOrder"]:
+        cal["yearOrder"] = list(years.keys())
+    if str(cal.get("defaultYear")) not in years:
+        cal["defaultYear"] = cal["yearOrder"][-1]
+    else:
+        cal["defaultYear"] = str(cal["defaultYear"])
+
+    for y, ydata in years.items():
+        items = (ydata or {}).get("items") or []
+        for it in items:
+            crop = it.get("crop") or "(이름 없음)"
+            if not it.get("crop") or not it.get("status"):
+                log(f"! 농사 캘린더 형식 오류: {y}년 항목에 crop/status가 없습니다")
+                return None
+            for sg in it.get("months") or []:
+                a, b = sg.get("from"), sg.get("to")
+                if not (isinstance(a, int) and isinstance(b, int) and 1 <= a <= b <= 12) or not sg.get("stage"):
+                    log(f"! 농사 캘린더 형식 오류: {y}년 {crop} → {sg}")
+                    return None
+
+    summary = ", ".join(
+        f"{y}년 {len((v or {}).get('items') or [])}개" for y, v in years.items()
+    )
+    log(f"· 농사 캘린더 반영: {summary} (기본 {cal['defaultYear']}년)")
+    return cal
 
 
 # --------------------------------------------------------------------------
@@ -531,6 +583,11 @@ def main() -> int:
     # 0-2) 고정 바로가기(시설재배력 등) — 빠졌거나 내용이 다르면 맞춘다
     ensure_fixed_links(data)
 
+    # 0-3) 농사 캘린더 — 별도 farm-calendar.json을 읽어 그대로 넣는다
+    farmcal = load_farm_calendar()
+    if farmcal:
+        data["farmCalendar"] = farmcal
+
     # 1) 날씨
     w = fetch_weather(args.place)
     if w:
@@ -559,8 +616,11 @@ def main() -> int:
 
     if args.dry_run:
         log("— 미리보기 (파일을 쓰지 않았습니다) —")
+        fc_years = (data.get("farmCalendar") or {}).get("years") or {}
+        fc_txt = ", ".join(f"{y}년 {len((v or {}).get('items') or [])}개" for y, v in fc_years.items()) or "없음"
         log(f"updatedAt={data['updatedAt']} 일정={len(data.get('schedule', []))}건 "
-            f"작물={len((data.get('farm', {}).get('house', {}) or {}).get('crops', []))}종")
+            f"작물={len((data.get('farm', {}).get('house', {}) or {}).get('crops', []))}종 "
+            f"농사캘린더={fc_txt}")
         return 0
 
     try:

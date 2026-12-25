@@ -5,18 +5,18 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-25T08:31:25+09:00",
+  "updatedAt": "2026-12-25T15:05:50+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-25T08:31",
-      "code": "mostly-cloudy",
-      "condition": "구름 많음",
+      "observed": "2026-12-25T15:05",
+      "code": "cloudy",
+      "condition": "바람 많음",
       "tempC": 5,
-      "feelsC": 0,
-      "humidity": 82,
-      "windKmh": 18,
+      "feelsC": -7,
+      "humidity": 66,
+      "windKmh": 38,
       "windDir": "북서풍"
     },
     "today": {
@@ -24,8 +24,8 @@
       "code": "rain",
       "condition": "비",
       "highC": 7,
-      "lowC": -1,
-      "precipChance": 100,
+      "lowC": 0,
+      "precipChance": 99,
       "sunrise": "07:38",
       "sunset": "17:28"
     },
@@ -35,16 +35,16 @@
         "code": "rain",
         "condition": "비",
         "highC": 7,
-        "lowC": -1,
-        "precipChance": 100
+        "lowC": 0,
+        "precipChance": 99
       },
       {
         "date": "2026-12-26",
-        "code": "cloudy",
-        "condition": "Flurries",
-        "highC": -1,
-        "lowC": -3,
-        "precipChance": 67
+        "code": "snow",
+        "condition": "눈",
+        "highC": 0,
+        "lowC": -4,
+        "precipChance": 70
       },
       {
         "date": "2026-12-27",
@@ -52,7 +52,7 @@
         "condition": "Flurries",
         "highC": 3,
         "lowC": -3,
-        "precipChance": 57
+        "precipChance": 63
       },
       {
         "date": "2026-12-28",
@@ -66,14 +66,14 @@
         "date": "2026-12-29",
         "code": "partly-cloudy",
         "condition": "구름 조금",
-        "highC": 6,
+        "highC": 5,
         "lowC": 0,
         "precipChance": 0
       },
       {
         "date": "2026-12-30",
-        "code": "partly-cloudy",
-        "condition": "구름 조금",
+        "code": "mostly-clear",
+        "condition": "대체로 맑음",
         "highC": 6,
         "lowC": -1,
         "precipChance": 0
@@ -82,21 +82,21 @@
         "date": "2026-12-31",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 7,
+        "highC": 8,
         "lowC": 3,
-        "precipChance": 69
+        "precipChance": 66
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-25T08:00:00+09:00",
+      "observed": "2026-12-25T14:00:00+09:00",
       "pm10": {
-        "value": 12.0,
-        "grade": "좋음"
+        "value": 36.0,
+        "grade": "보통"
       },
       "pm25": {
-        "value": 13.0,
-        "grade": "좋음"
+        "value": 23.0,
+        "grade": "보통"
       }
     },
     "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
@@ -529,5 +529,647 @@
       }
     ],
     "note": "규격·원가·판매가·유통기한은 아직 미정입니다. 정해지는 대로 이 카드에 반영합니다."
+  },
+  "farmCalendar": {
+    "version": 1,
+    "updatedAt": "2026-12-25",
+    "title": "농사 캘린더",
+    "subtitle": "800평 망고와 600평 하우스·노지를 통틀어, 1월부터 12월까지 무엇을 준비하고 심어 기르고 거두는지 연도별로 정리한 재배력입니다.",
+    "defaultYear": "2027",
+    "yearOrder": [
+      "2026",
+      "2027"
+    ],
+    "stageLegend": [
+      {
+        "id": "prep",
+        "label": "준비",
+        "desc": "밭 조성 · 파종 전"
+      },
+      {
+        "id": "plant",
+        "label": "파종 · 식재",
+        "desc": "파종 · 식재 · 정식"
+      },
+      {
+        "id": "grow",
+        "label": "재배 · 관리",
+        "desc": "재배 · 생육 관리"
+      },
+      {
+        "id": "harvest",
+        "label": "수확 · 출하",
+        "desc": "수확 · 출하"
+      },
+      {
+        "id": "rest",
+        "label": "휴지기 · 전정",
+        "desc": "휴지기 · 하우스 비움 · 전정"
+      },
+      {
+        "id": "admin",
+        "label": "행정 · 상품화",
+        "desc": "신청 · 행정 · 상품화 준비"
+      }
+    ],
+    "statuses": [
+      "계속",
+      "신규",
+      "확대",
+      "축소",
+      "시험",
+      "검토",
+      "종료"
+    ],
+    "years": {
+      "2026": {
+        "label": "2026년",
+        "tag": "올해 기록",
+        "note": "2026년 실제 기록을 정리한 아카이브입니다. 월별 시기는 비가림 하우스 영농관리장·과수경영기록장의 작업일지와 작물현황을 바탕으로 한 기준입니다.",
+        "items": [
+          {
+            "id": "2026-mango-fruit",
+            "crop": "서홍애플망고",
+            "place": "800평 4연동 하우스",
+            "status": "계속",
+            "note": "2026년 생과 판매 완료 · 가공품 시제품 실습",
+            "months": [
+              {
+                "from": 1,
+                "to": 5,
+                "stage": "grow",
+                "short": "저온관리·개화·수정",
+                "label": "겨울 저온관리 · 개화 · 수정 · 생육"
+              },
+              {
+                "from": 6,
+                "to": 8,
+                "stage": "harvest",
+                "short": "수확·출하",
+                "label": "수확 · 출하"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "stage": "prep",
+                "short": "감사비료·전정",
+                "label": "수확 후 관리 · 감사비료 · 전정"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "rest",
+                "short": "휴면·월동",
+                "label": "휴면 · 월동 준비"
+              }
+            ]
+          },
+          {
+            "id": "2026-mango-processed",
+            "crop": "망고 가공품 멘토링 · 시제품",
+            "place": "가공 · 상품화",
+            "status": "신규",
+            "note": "2026년 망고청 · 망고 젤리 스틱 시제품 2종 완성 · 2027년 상품화 준비",
+            "months": [
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "admin",
+                "short": "멘토링·시제품",
+                "label": "멘토링 1·2회차 실습 · 땅끝이랑협동조합 가입 · 냉동 보관 테스트 시작"
+              }
+            ]
+          },
+          {
+            "id": "2026-tomato",
+            "crop": "토마토 (400주)",
+            "place": "600평 하우스",
+            "status": "계속",
+            "note": "봄~여름 군 로컬푸드 출하 완료 · 11~12월 가을·겨울 열매 테스트",
+            "months": [
+              {
+                "from": 5,
+                "to": 8,
+                "stage": "harvest",
+                "short": "봄~여름 출하",
+                "label": "봄~여름 수확 · 군 로컬푸드 출하 완료"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "grow",
+                "short": "겨울 열매 테스트",
+                "label": "가을 · 겨울 열매 테스트"
+              }
+            ]
+          },
+          {
+            "id": "2026-citrus",
+            "crop": "귤나무 · 레드향 (2주)",
+            "place": "600평 하우스",
+            "status": "계속",
+            "note": "상시 재배 · 대목순(탱자) 제거 등",
+            "months": [
+              {
+                "from": 1,
+                "to": 12,
+                "stage": "grow",
+                "short": "상시 재배",
+                "label": "상시 재배 · 대목순 제거 등"
+              }
+            ]
+          },
+          {
+            "id": "2026-winter-potato",
+            "crop": "겨울 감자 (4칸 · 16줄)",
+            "place": "600평 하우스 (4칸 · 16줄)",
+            "status": "계속",
+            "note": "이랑 조성 12/14 완료, 파종 전 · 2027년 봄 감자로 전환 계획",
+            "months": [
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "prep",
+                "short": "이랑 조성 12/14",
+                "label": "이랑 조성 12/14 완료, 파종 전"
+              }
+            ]
+          },
+          {
+            "id": "2026-pepper-eggplant",
+            "crop": "고추 · 가지",
+            "place": "600평 하우스",
+            "status": "축소",
+            "note": "2027년은 토마토 · 감자 중심으로 단순화 검토",
+            "months": [
+              {
+                "from": 10,
+                "to": 11,
+                "stage": "harvest",
+                "short": "수확 기록",
+                "label": "풋고추 · 붉은고추 수확 기록"
+              },
+              {
+                "from": 12,
+                "to": 12,
+                "stage": "rest",
+                "short": "정리",
+                "label": "수확 종료 · 하우스 정리"
+              }
+            ]
+          },
+          {
+            "id": "2026-spinach",
+            "crop": "시금치",
+            "place": "600평 하우스",
+            "status": "계속",
+            "note": "솎아주기 · 관수 관리 · 1~2월 수확 예정",
+            "months": [
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "grow",
+                "short": "솎아주기·관수",
+                "label": "솎아주기 · 관수 관리"
+              }
+            ]
+          },
+          {
+            "id": "2026-pea",
+            "crop": "완두콩",
+            "place": "600평 하우스 / 노지 (미확인)",
+            "status": "계속",
+            "note": "겨울 월동 · 생육 관리",
+            "months": [
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "grow",
+                "short": "월동·생육",
+                "label": "월동 · 생육 관리"
+              }
+            ]
+          },
+          {
+            "id": "2026-carrot-radish",
+            "crop": "당근 · 무 · 대파 · 봄동",
+            "place": "600평 하우스",
+            "status": "검토",
+            "note": "2027년 유지 · 축소 품목 정리 예정",
+            "months": [
+              {
+                "from": 11,
+                "to": 11,
+                "stage": "plant",
+                "short": "당근 식재",
+                "label": "당근 30주 식재 · 무 솎기"
+              },
+              {
+                "from": 12,
+                "to": 12,
+                "stage": "grow",
+                "short": "대파·봄동",
+                "label": "대파 · 봄동 관리"
+              }
+            ]
+          },
+          {
+            "id": "2026-dandelion-chicory-beet",
+            "crop": "흰민들레 · 치커리 · 비트(테스트)",
+            "place": "600평 하우스",
+            "status": "시험",
+            "note": "흰민들레 1칸(파종 시기 추정) · 치커리 21포기 · 비트 20알 테스트",
+            "months": [
+              {
+                "from": 11,
+                "to": 11,
+                "stage": "plant",
+                "short": "민들레",
+                "label": "흰민들레 1칸 추정"
+              },
+              {
+                "from": 12,
+                "to": 12,
+                "stage": "plant",
+                "short": "치커리",
+                "label": "치커리 21포기 정식 · 비트 20알 테스트 파종"
+              }
+            ]
+          }
+        ]
+      },
+      "2027": {
+        "label": "2027년",
+        "tag": "내년 계획",
+        "note": "2027년 계획입니다. 월별 시기는 기준 · 예정 · 권장 시점이며 진행에 따라 바뀔 수 있습니다. 세부 작업 날짜는 각 시트의 작업일지에서 보완합니다.",
+        "items": [
+          {
+            "id": "2027-mango-fruit",
+            "crop": "서홍애플망고",
+            "place": "800평 4연동 하우스",
+            "status": "계속",
+            "note": "주력 수익 작물. 세부 작업 날짜는 시설재배력 시트에서 보완 예정.",
+            "months": [
+              {
+                "from": 1,
+                "to": 2,
+                "stage": "grow",
+                "short": "저온 관리",
+                "label": "겨울 저온관리 · 가온/온도관리"
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "stage": "grow",
+                "short": "개화·수정·적과",
+                "label": "개화 · 수정 · 적과 · 비대"
+              },
+              {
+                "from": 6,
+                "to": 8,
+                "stage": "harvest",
+                "short": "수확·출하",
+                "label": "수확 · 출하 성수기"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "stage": "prep",
+                "short": "감사비료·전정",
+                "label": "감사비료 · 수확 후 관리 · 전정"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "rest",
+                "short": "휴면·월동",
+                "label": "휴면 · 월동 준비"
+              }
+            ]
+          },
+          {
+            "id": "2027-mango-processed",
+            "crop": "망고청 · 망고 젤리 스틱",
+            "place": "가공 · 상품화 (2027 목표)",
+            "status": "신규",
+            "note": "생과 수확기 밖 연중 매출원 확보 목표. 규격 · 원가 · 유통기한 미정.",
+            "months": [
+              {
+                "from": 1,
+                "to": 3,
+                "stage": "admin",
+                "short": "규격·포장·교육",
+                "label": "규격 확정 · 포장 시안 · 위생교육"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "stage": "admin",
+                "short": "생산연계·신고",
+                "label": "생산 연계 · 영업신고 · 원가 확정"
+              },
+              {
+                "from": 6,
+                "to": 8,
+                "stage": "prep",
+                "short": "냉동 원물",
+                "label": "냉동 원물 확보"
+              },
+              {
+                "from": 9,
+                "to": 12,
+                "stage": "harvest",
+                "short": "시판·채널 등록",
+                "label": "시판 · 채널 등록 목표"
+              }
+            ]
+          },
+          {
+            "id": "2027-tomato",
+            "crop": "토마토 (봄 · 가을 2기작)",
+            "place": "600평 무가온 비가림 하우스",
+            "status": "계속",
+            "note": "2027년 600평 핵심 1순위 작목(봄 · 가을 2기작으로 단순화).",
+            "months": [
+              {
+                "from": 1,
+                "to": 2,
+                "stage": "prep",
+                "short": "모종·밭 정비",
+                "label": "모종 준비 · 밭 정비"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "stage": "grow",
+                "short": "정식·생육",
+                "label": "정식 · 생육"
+              },
+              {
+                "from": 5,
+                "to": 6,
+                "stage": "harvest",
+                "short": "봄 수확·출하",
+                "label": "봄 토마토 수확 · 출하"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "stage": "rest",
+                "short": "하우스 비움",
+                "label": "망고 성수기 · 하우스 비움"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "stage": "plant",
+                "short": "가을 정식",
+                "label": "가을 토마토 정식 · 관리"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "harvest",
+                "short": "가을·겨울 수확",
+                "label": "가을 · 겨울 수확"
+              }
+            ]
+          },
+          {
+            "id": "2027-spring-potato",
+            "crop": "봄 감자 (55평)",
+            "place": "600평 하우스 (4칸 · 16줄)",
+            "status": "계속",
+            "note": "2026-12-14 이랑 16줄 조성 완료. 2027년은 55평 규모 봄 감자로 운영 계획.",
+            "months": [
+              {
+                "from": 1,
+                "to": 2,
+                "stage": "plant",
+                "short": "씨감자 파종",
+                "label": "씨감자 파종 · 밑거름"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "stage": "grow",
+                "short": "생육·물관리",
+                "label": "생육 · 물관리"
+              },
+              {
+                "from": 5,
+                "to": 6,
+                "stage": "harvest",
+                "short": "수확 목표",
+                "label": "수확 목표"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "stage": "rest",
+                "short": "비움",
+                "label": "망고 성수기 · 비움"
+              }
+            ]
+          },
+          {
+            "id": "2027-black-bean",
+            "crop": "검정콩 (서리태 · 속청)",
+            "place": "빈 노지 몇 평 (소량)",
+            "status": "신규",
+            "note": "사질토 적합 · 망고 성수기와 손질 덜 겹침. 질소 밑거름 소량.",
+            "months": [
+              {
+                "from": 5,
+                "to": 5,
+                "stage": "prep",
+                "short": "밭 정비",
+                "label": "밭 정비 · 씨앗 준비"
+              },
+              {
+                "from": 6,
+                "to": 6,
+                "stage": "plant",
+                "short": "6/10 파종",
+                "label": "6/10 알림 · 상~중순 파종 권장"
+              },
+              {
+                "from": 7,
+                "to": 9,
+                "stage": "grow",
+                "short": "생육·꼬투리",
+                "label": "생육 · 개화 · 꼬투리"
+              },
+              {
+                "from": 10,
+                "to": 10,
+                "stage": "harvest",
+                "short": "수확",
+                "label": "중~하순 수확 권장"
+              }
+            ]
+          },
+          {
+            "id": "2027-onion",
+            "crop": "양파 (조생 · 중만생)",
+            "place": "노지 (규모 미정)",
+            "status": "신규",
+            "note": "2027년 10월 모종 식재 → 2028년 4~6월 수확 예정.",
+            "months": [
+              {
+                "from": 10,
+                "to": 10,
+                "stage": "plant",
+                "short": "모종 정식",
+                "label": "10/8 조생종 준비 · 10/25 중만생종 모종 정식 알림"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "grow",
+                "short": "활착·월동",
+                "label": "활착 · 월동 관리"
+              }
+            ]
+          },
+          {
+            "id": "2027-gold-osmanthus",
+            "crop": "금목서 (관상수)",
+            "place": "농막 마당",
+            "status": "신규",
+            "note": "조경용. 해남군산림조합 나무시장 봄 식재 예정.",
+            "months": [
+              {
+                "from": 3,
+                "to": 3,
+                "stage": "plant",
+                "short": "3/2 식재",
+                "label": "3/2 알림 · 봄 묘목 식재"
+              },
+              {
+                "from": 4,
+                "to": 10,
+                "stage": "grow",
+                "short": "활착·물관리",
+                "label": "활착 · 물관리"
+              }
+            ]
+          },
+          {
+            "id": "2027-asparagus",
+            "crop": "아스파라거스 (시험)",
+            "place": "600평 하우스 일부",
+            "status": "시험",
+            "note": "소량 시험 재배 예정. 정착 후 2~4월 조기 수확형(망고 성수기 회피).",
+            "months": [
+              {
+                "from": 2,
+                "to": 2,
+                "stage": "prep",
+                "short": "2/22 준비",
+                "label": "2/22 알림 · 구근/씨앗 준비"
+              },
+              {
+                "from": 3,
+                "to": 3,
+                "stage": "plant",
+                "short": "구근 정식",
+                "label": "구근 정식 권장"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "stage": "plant",
+                "short": "씨앗 육묘 시",
+                "label": "씨앗 육묘 선택 시 · 초기 관리"
+              },
+              {
+                "from": 6,
+                "to": 8,
+                "stage": "grow",
+                "short": "차광·환기",
+                "label": "차광 · 환기 · 뿌리 활착"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "stage": "grow",
+                "short": "양분 축적",
+                "label": "양분 축적"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "stage": "rest",
+                "short": "정리·휴면",
+                "label": "지상부 정리 · 휴면"
+              }
+            ]
+          },
+          {
+            "id": "2027-spinach",
+            "crop": "시금치 (겨울)",
+            "place": "600평 하우스",
+            "status": "검토",
+            "note": "2027년 하반기 지속 여부 결정 예정.",
+            "months": [
+              {
+                "from": 1,
+                "to": 2,
+                "stage": "harvest",
+                "short": "수확",
+                "label": "2026년 파종분 수확"
+              },
+              {
+                "from": 10,
+                "to": 12,
+                "stage": "plant",
+                "short": "가을·겨울 파종",
+                "label": "재배 여부 검토 후 가을 · 겨울 파종"
+              }
+            ]
+          },
+          {
+            "id": "2027-pea",
+            "crop": "완두콩",
+            "place": "600평 하우스 / 노지 (미확인)",
+            "status": "검토",
+            "note": "2026년 가을 파종분. 내년 재파종 여부 수확 후 결정.",
+            "months": [
+              {
+                "from": 1,
+                "to": 3,
+                "stage": "grow",
+                "short": "월동·생육",
+                "label": "월동 · 생육"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "stage": "harvest",
+                "short": "수확 예정",
+                "label": "수확 예정"
+              }
+            ]
+          },
+          {
+            "id": "2027-forest-subsidy",
+            "crop": "임업직불금 사전 확인",
+            "place": "해남 송지 임야",
+            "status": "계속",
+            "note": "매년 정기 행정 일정.",
+            "months": [
+              {
+                "from": 3,
+                "to": 3,
+                "stage": "admin",
+                "short": "3/5 확인",
+                "label": "3/5 알림 · 신청 기간 · 요건 확인"
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }
