@@ -5,18 +5,18 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-25T17:46:43+09:00",
+  "updatedAt": "2026-12-25T17:49:50+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-25T15:05",
+      "observed": "2026-12-25T17:49",
       "code": "cloudy",
       "condition": "바람 많음",
-      "tempC": 5,
-      "feelsC": -7,
-      "humidity": 66,
-      "windKmh": 38,
+      "tempC": 2,
+      "feelsC": -10,
+      "humidity": 68,
+      "windKmh": 39,
       "windDir": "북서풍"
     },
     "today": {
@@ -40,11 +40,11 @@
       },
       {
         "date": "2026-12-26",
-        "code": "snow",
-        "condition": "눈",
+        "code": "cloudy",
+        "condition": "Flurries",
         "highC": 0,
         "lowC": -4,
-        "precipChance": 70
+        "precipChance": 73
       },
       {
         "date": "2026-12-27",
@@ -75,27 +75,27 @@
         "code": "mostly-clear",
         "condition": "대체로 맑음",
         "highC": 6,
-        "lowC": -1,
+        "lowC": -2,
         "precipChance": 0
       },
       {
         "date": "2026-12-31",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 8,
+        "highC": 9,
         "lowC": 3,
-        "precipChance": 66
+        "precipChance": 85
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-25T14:00:00+09:00",
+      "observed": "2026-12-25T17:00:00+09:00",
       "pm10": {
-        "value": 36.0,
-        "grade": "보통"
+        "value": 28.0,
+        "grade": "좋음"
       },
       "pm25": {
-        "value": 23.0,
+        "value": 19.0,
         "grade": "보통"
       }
     },
@@ -503,7 +503,7 @@
       },
       {
         "date": "2026-12-25",
-        "text": "망고청·곤약젤리 레시피 기획서 수록 (비공개)"
+        "text": "망고청·곤약젤리 레시피·구매처 기획서 수록 (비공개)"
       }
     ],
     "steps": [
