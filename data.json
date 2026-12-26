@@ -5,61 +5,53 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-26T08:39:20+09:00",
+  "updatedAt": "2026-12-27T08:36:57+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-26T08:39",
+      "observed": "2026-12-27T08:35",
       "code": "cloudy",
-      "condition": "바람 많음",
-      "tempC": -2,
-      "feelsC": -12,
-      "humidity": 79,
-      "windKmh": 24,
-      "windDir": "북서풍"
+      "condition": "흐림",
+      "tempC": -4,
+      "feelsC": -4,
+      "humidity": 75,
+      "windKmh": 5,
+      "windDir": "북동풍"
     },
     "today": {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "code": "snow",
       "condition": "눈",
-      "highC": 0,
-      "lowC": -2,
+      "highC": 3,
+      "lowC": -4,
       "precipChance": 82,
-      "sunrise": "07:38",
-      "sunset": "17:29"
+      "sunrise": "07:39",
+      "sunset": "17:30"
     },
     "days": [
       {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "code": "snow",
         "condition": "눈",
-        "highC": 0,
-        "lowC": -2,
+        "highC": 3,
+        "lowC": -4,
         "precipChance": 82
       },
       {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "code": "cloudy",
         "condition": "Flurries",
-        "highC": 2,
-        "lowC": -4,
-        "precipChance": 63
-      },
-      {
-        "date": "2026-12-28",
-        "code": "mostly-cloudy",
-        "condition": "구름 많음",
-        "highC": 8,
+        "highC": 7,
         "lowC": 2,
-        "precipChance": 0
+        "precipChance": 40
       },
       {
         "date": "2026-12-29",
         "code": "partly-cloudy",
         "condition": "구름 조금",
         "highC": 6,
-        "lowC": 1,
+        "lowC": -1,
         "precipChance": 0
       },
       {
@@ -67,7 +59,7 @@
         "code": "mostly-cloudy",
         "condition": "구름 많음",
         "highC": 7,
-        "lowC": -1,
+        "lowC": -2,
         "precipChance": 0
       },
       {
@@ -75,27 +67,35 @@
         "code": "rain",
         "condition": "비",
         "highC": 10,
-        "lowC": 4,
-        "precipChance": 90
+        "lowC": 5,
+        "precipChance": 93
       },
       {
         "date": "2027-01-01",
         "code": "drizzle",
         "condition": "이슬비",
-        "highC": 6,
-        "lowC": -3,
-        "precipChance": 52
+        "highC": 5,
+        "lowC": -1,
+        "precipChance": 47
+      },
+      {
+        "date": "2027-01-02",
+        "code": "cloudy",
+        "condition": "Flurries",
+        "highC": 5,
+        "lowC": 0,
+        "precipChance": 45
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-26T08:00:00+09:00",
+      "observed": "2026-12-27T08:00:00+09:00",
       "pm10": {
         "value": null,
         "grade": ""
       },
       "pm25": {
-        "value": 10.0,
+        "value": 12.0,
         "grade": "좋음"
       }
     },
