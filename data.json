@@ -5,59 +5,51 @@
     "farm": "바른해농장 · 서홍애플망고",
     "place": "전남 해남군 북평면"
   },
-  "updatedAt": "2026-12-27T08:36:57+09:00",
+  "updatedAt": "2026-12-28T08:40:42+09:00",
   "updatedBy": "자비스 자동 갱신",
   "weather": {
     "place": "전남 해남군 북평면",
     "now": {
-      "observed": "2026-12-27T08:35",
+      "observed": "2026-12-28T08:40",
       "code": "cloudy",
       "condition": "흐림",
-      "tempC": -4,
-      "feelsC": -4,
-      "humidity": 75,
-      "windKmh": 5,
-      "windDir": "북동풍"
+      "tempC": 4,
+      "feelsC": 1,
+      "humidity": 79,
+      "windKmh": 12,
+      "windDir": "서풍"
     },
     "today": {
-      "date": "2026-12-27",
-      "code": "snow",
-      "condition": "눈",
-      "highC": 3,
-      "lowC": -4,
-      "precipChance": 82,
+      "date": "2026-12-28",
+      "code": "mostly-cloudy",
+      "condition": "구름 많음",
+      "highC": 8,
+      "lowC": 2,
+      "precipChance": 0,
       "sunrise": "07:39",
       "sunset": "17:30"
     },
     "days": [
       {
-        "date": "2026-12-27",
-        "code": "snow",
-        "condition": "눈",
-        "highC": 3,
-        "lowC": -4,
-        "precipChance": 82
-      },
-      {
         "date": "2026-12-28",
-        "code": "cloudy",
-        "condition": "Flurries",
-        "highC": 7,
+        "code": "mostly-cloudy",
+        "condition": "구름 많음",
+        "highC": 8,
         "lowC": 2,
-        "precipChance": 40
+        "precipChance": 0
       },
       {
         "date": "2026-12-29",
         "code": "partly-cloudy",
         "condition": "구름 조금",
         "highC": 6,
-        "lowC": -1,
+        "lowC": 0,
         "precipChance": 0
       },
       {
         "date": "2026-12-30",
-        "code": "mostly-cloudy",
-        "condition": "구름 많음",
+        "code": "cloudy",
+        "condition": "흐림",
         "highC": 7,
         "lowC": -2,
         "precipChance": 0
@@ -66,37 +58,45 @@
         "date": "2026-12-31",
         "code": "rain",
         "condition": "비",
-        "highC": 10,
-        "lowC": 5,
-        "precipChance": 93
+        "highC": 9,
+        "lowC": 3,
+        "precipChance": 95
       },
       {
         "date": "2027-01-01",
-        "code": "drizzle",
-        "condition": "이슬비",
-        "highC": 5,
-        "lowC": -1,
-        "precipChance": 47
+        "code": "cloudy",
+        "condition": "Flurries",
+        "highC": 3,
+        "lowC": -2,
+        "precipChance": 37
       },
       {
         "date": "2027-01-02",
         "code": "cloudy",
         "condition": "Flurries",
-        "highC": 5,
-        "lowC": 0,
-        "precipChance": 45
+        "highC": 4,
+        "lowC": -1,
+        "precipChance": 37
+      },
+      {
+        "date": "2027-01-03",
+        "code": "cloudy",
+        "condition": "Flurries",
+        "highC": 4,
+        "lowC": 1,
+        "precipChance": 37
       }
     ],
     "air": {
       "station": "해남읍",
-      "observed": "2026-12-27T08:00:00+09:00",
+      "observed": "2026-12-28T08:00:00+09:00",
       "pm10": {
-        "value": null,
-        "grade": ""
+        "value": 23.0,
+        "grade": "좋음"
       },
       "pm25": {
-        "value": 12.0,
-        "grade": "좋음"
+        "value": 16.0,
+        "grade": "보통"
       }
     },
     "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
